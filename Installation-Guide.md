@@ -76,18 +76,18 @@ bundle install
 <p>Once you have installed the Quality Measure Definitions, you will need to install the Cypress application to run tests and view your results.  Download the web application source code from the cypress repository.</p>
 
 <p></p><div class="highlight">
-<pre>git clone git://github.com/projectcypress/cypress_rails.git
+<pre>git clone git://github.com/projectcypress/cypress.git
 </pre>
 
 <p></p><div class="highlight">
-<pre><span class="nb">cd </span>cypress_rails
+<pre><span class="nb">cd </span>cypress
 bundle install
 
 </pre>
 
 </div>
 
-If you intend on making any contributions to the Cypress project, you will be required to use a fork of the cypress_rails Git repository.  To do this, you will need to create an account on GitHub, and create a fork of the cypress_rails repository off of the repository website <a href="https://github.com/cypress_rails/cypress_rails">here</a>.
+If you intend on making any contributions to the Cypress project, you will be required to use a fork of the cypress Git repository.  To do this, you will need to create an account on GitHub, and create a fork of the cypress repository off of the repository website <a href="https://github.com/projectcypress/cypress">here</a>.
 
 <h1>Testing and Startup</h1>
 
@@ -136,9 +136,9 @@ connecting to: <span class="nb">test</span>
 
 <h2>Resque Workers</h2>
 
-<p>Cypress will kick off background jobs with Resque. For these jobs to actually get performed, you need to be running resque workers. This can be done with the following run from the cypress_rails directory:
+<p>Cypress will kick off background jobs with Resque. For these jobs to actually get performed, you need to be running resque workers. This can be done with the following run from the cypress directory:
 </p><div class="highlight">
-<pre><span class="nb">cd </span>cypress_rails
+<pre><span class="nb">cd </span>cypress
 bundle <span class="nb">exec </span>rake resque:work <span class="nv">QUEUE</span><span class="o">=</span>* 
 </pre>
 </div>
@@ -161,8 +161,8 @@ bundle <span class="nb">exec </span>rake mongo:reload_bundle
 > db.measures.count()
 </pre>
 
-<p>Now, change to the cypress_rails directory and run the following rake task to load patient records into mongoDB:</p>
-<pre>cd cypress_rails
+<p>Now, change to the cypress directory and run the following rake task to load patient records into mongoDB:</p>
+<pre>cd cypress
 bundle exec rake mpl:load
 </pre>
 
@@ -176,7 +176,7 @@ db.records.count()
 <p>Once you have updated your MongoDB database with quality measures and test data, you will need to startup Cypress:</p>
 
 <p></p><div class="highlight">
-<pre><span class="nb">cd </span>cypress_rails
+<pre><span class="nb">cd </span>cypress
 bundle <span class="nb">exec </span>rails server
 </pre>
 
