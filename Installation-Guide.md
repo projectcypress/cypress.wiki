@@ -5,7 +5,7 @@
 
 <h3>Git</h3>
 
-<p>You will first need to install the Git version control system on your machine, in order to download the Cypress source code packages.  Instructions for installing Git on your system and platform are available <a href="http://git-scm.com/">here</a>.</p>
+<p>You will first need to install the Git version control system on your machine in order to download the Cypress source code packages.  Instructions for installing Git on your system and platform are available <a href="http://git-scm.com/">here</a>.</p>
 
 <h3>Ruby 1.9.2</h3>
 
@@ -29,7 +29,7 @@ from <a href="http://railsinstaller.org/">railsinstaller.org</a> which will set 
 
 <h3>MongoDB</h3>
 
-<p>Cypress requires the use of the MongoDB open source, document-based database.  To use Cypress, you will need to have installed MongoDB 1.8.* or higher prior to downloading the Cypress code.  Instructions for installing MongoDB are available <a href="http://www.mongodb.org/downloads">here</a>.</p>
+<p>Cypress requires the use of the MongoDB open source document-based database.  To use Cypress, you will need to have installed MongoDB 1.8.* or higher prior to downloading the Cypress code.  Instructions for installing MongoDB are available <a href="http://www.mongodb.org/downloads">here</a>.</p>
 
 <h3>Redis</h3>
 
@@ -47,7 +47,7 @@ panel to start it manually the first time)
 
 <h3>Installing Cypress</h3>
 
-<p>Once you have installed of the dependency utilities and libraries, you will be able to download and install the Cypress software source code.  At a minimum, there are two core modules which you will need to install to get Cypress up and running.  These are the quality measure definitions, and the Cypress web application.  An overview and installation instructions for installing these software modules is detailed below.</p>
+<p>Once you have installed of the dependency utilities and libraries, you will be able to download and install the Cypress software source code.  At a minimum, there are two core modules which you will need to install to get Cypress up and running.  These are the quality measure definitions and the Cypress web application.  An overview and installation instructions for installing these software modules is detailed below.</p>
 
 <h4>Quality Measure Definitions</h4>
 
