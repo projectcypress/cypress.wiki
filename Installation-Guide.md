@@ -1,4 +1,3 @@
-
 <div id="template">
       <h1>Installing Cypress from Code</h1>
 
@@ -137,7 +136,7 @@ connecting to: <span class="nb">test</span>
 
 <h2>Resque Workers</h2>
 
-<p>Cypress will kick off background jobs with Resque. For these jobs to to actually get performed, you need to be running resque workers. This can be done with the following run from the cypress_rails directory:
+<p>Cypress will kick off background jobs with Resque. For these jobs to actually get performed, you need to be running resque workers. This can be done with the following run from the cypress_rails directory:
 </p><div class="highlight">
 <pre><span class="nb">cd </span>cypress_rails
 bundle <span class="nb">exec </span>rake resque:work <span class="nv">QUEUE</span><span class="o">=</span>* 
