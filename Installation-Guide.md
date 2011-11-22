@@ -14,7 +14,7 @@
 
 <p class="windows_note">
    The best way to install ruby on Windows is by using the RailsInstaller
-from <a href="http://railsinstaller.org/">railsinstaller.org</a> which will set up ruby, rails, and git.
+from <a href="http://railsinstaller.org/">railsinstaller.org</a> which will set up Ruby, Rails, and Git.
 </p>
 
 <h3>Bundler</h3>
