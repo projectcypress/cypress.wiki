@@ -9,7 +9,7 @@
 
 <h3>Ruby 1.9.2</h3>
 
-<p>Cypress requires the use of the Ruby 1.9.2 or higher programming language.  Instructions for installing Ruby are available <a href="http://www.ruby-lang.org/en/downloads/">here</a>.</p>
+<p>Cypress requires the use of the Ruby 1.9.2 or higher programming language.  Instructions for installing Ruby are available <a href="http://www.ruby-lang.org/en/downloads/">here</a>.  For Mac OSX, we recommend using Ruby Version Manager.  Installation instructions for RVM can be found <a href"http://beginrescueend.com/rvm/install/">here</a>.  When installing RVM, be sure that both Git and a C Compiler are installed (XCode).</p>
 
 
 <p class="windows_note">
