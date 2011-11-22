@@ -37,6 +37,8 @@ from <a href="http://railsinstaller.org/">railsinstaller.org</a> which will set 
 
 <p><a href="http://redis.io/download">http://redis.io/download</a>.</p>
 
+<p>On Mac OSX, a package manager such as <a href="http://mxcl.github.com/homebrew/">Homebrew</a> is an easy way to do the install of Redis.</p>
+
 <p class="windows_note">On Windows, use the 64 bit Windows installer from:
 <a href="https://github.com/rgl/redis/downloads">here</a> which also adds Redis Server as a
 Windows service (however, you may need to go to the services control
