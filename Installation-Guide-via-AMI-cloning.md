@@ -38,6 +38,8 @@
       git pull origin master
       bundle install
       bundle exec rake mpl:load
+      redis-server &
+      QUEUE=* bundle exec rake resque:work &
     </pre>
   * Configure Apache:
     <pre>
