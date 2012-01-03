@@ -20,7 +20,7 @@
   * Create a Custom TCP rule with a port range of 80 and source of 0.0.0.0/0 to allow Apache to answer requests.
 
 
-## Configuring Cypress
+## Configure Cypress
 * Connect to the instance via SSH:
   * First make sure you have the right permissions on the private key you made/chose while launching. You can do this with a _chmod -700_.
   * Find the IP address of your AMI by clicking on it from the Instances page on the dashboard and scrolling down to the Public DNS entry.
