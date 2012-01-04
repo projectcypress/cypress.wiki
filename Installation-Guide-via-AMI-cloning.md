@@ -43,7 +43,7 @@
     </pre>
   * Configure Apache:
     <pre>
-      sudo emacs /etc/apache/httpd.conf
+      sudo emacs /etc/apache2/httpd.conf
       Change the ServerName entry to your own domain or at least the IP address of your instance.
       sudo /etc/init.d/apache2 restart
     </pre>
