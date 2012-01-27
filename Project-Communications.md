@@ -1,4 +1,4 @@
-Main project website: http://projectcypress.org
+Main project website: http://projectcypress.healthit.gov
 
 Development discussion group:  http://groups.google.com/group/project-cypress-dev
 
