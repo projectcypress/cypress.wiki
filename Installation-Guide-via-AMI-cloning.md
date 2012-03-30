@@ -37,7 +37,7 @@
       cd /var/www/Cypress/Cypress
       git pull origin master
       bundle install
-      bundle exec rake mpl:load
+      bundle exec rake mpl:initialize
       redis-server &
       QUEUE=* bundle exec rake resque:work &
     </pre>
