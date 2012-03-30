@@ -136,6 +136,7 @@ connecting to: <span class="nb">test</span>
 </div>
 <p class="windows_note">This step is not necessary on Windows since redis is running as a service.<br/></p>
 
+<a name="resque"></a>
 <h2>Resque Workers</h2>
 
 <p>Cypress will kick off background jobs with Resque. For these jobs to actually get performed, you need to be running resque workers. This can be done with the following run from the cypress directory:
@@ -165,14 +166,17 @@ bundle <span class="nb">exec </span>rake mongo:reload_bundle
 
 <p>Now, change to the cypress directory and run the following rake task to load patient records into mongoDB:</p>
 <pre>cd cypress
-bundle exec rake mpl:load
+bundle exec rake mpl:initialize
 </pre>
+This task will populate the mongo database with the 225 patients from the Test Deck and run an initial quality
+measure calculation on them.
 
 <p>To verify that the patient records have loaded successfully, execute the following and confirm that there are 225 records:
 <pre>mongo cypress_development
 db.records.count()
 </pre>
 
+<a name="webserver"></a>
 <h2>Test Web Application</h2>
 
 <p>Once you have updated your MongoDB database with quality measures and test data, you will need to startup Cypress:</p>
@@ -185,5 +189,36 @@ bundle <span class="nb">exec </span>rails server
 <p>Then you can point a browser at http://localhost:3000 to use the application.</p>
 
 </div>
-</div>
+<div id="template">
+   <h1>Updating an existing Cypress instance</h1>
+<p>To get the latest source code, change to the directory that houses your current code base and do a git pull:</p>
+<pre>cd cypress
+git pull
+bundle update
+</pre>
+<p> and then you can clear out old vendors/products/tests by executing the mpl:initialize rake task:</p>
+<pre>bundle exec rake mpl:initialize
+</pre>
+<p>It is also a good idea to make sure that your quality measures are current by running the reload_bundle rake task
+from the measures directory:</p>
+<pre>cd measures
+git pull
+bundle update
+bundle exec rake:mongo:reload_bundle
+</pre>
 
+<p>Once these steps have been taken, you can restart the <a href="#resque">resque workers</a> and the <a href="#webserver">web server</a> as described above.</p>
+
+<h2>Patient records</h2>
+<p>If you have been using the patient records from the zip files in our 
+<a href="https://github.com/projectcypress/cypress/downloads">downloads section</a>, please be sure to grab
+the latest version of the ones you're previously used.  Occasionally, changes to the software necessitate re-exporting 
+the Test Deck.  If you attempt to use the latest Cypress software with outdated patient records it probably won't work.
+</p>
+</div>
+<div id="template">
+   <h1>Installing Cypress on Windows</h1>
+<p>If you need to install the cypress application on Windows 7, there is a Windows installer avalailble in the 
+<a href="https://github.com/projectcypress/cypress/downloads">downloads section</a> of this site. 
+
+</div>
