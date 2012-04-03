@@ -190,7 +190,7 @@ bundle <span class="nb">exec </span>rails server
 
 </div>
 <div id="template">
-   <h1>Updating an existing Cypress instance</h1>
+  <a name="update"></a> <h1>Updating an existing Cypress instance</h1>
 <p>To get the latest source code, change to the directory that houses your current code base and do a git pull:</p>
 <pre>cd cypress
 git pull
