@@ -189,8 +189,9 @@ bundle <span class="nb">exec </span>rails server
 <p>Then you can point a browser at http://localhost:3000 to use the application.</p>
 
 </div>
+<a name="update"></a>
 <div id="template">
-  <a name="update"></a> <h1>Updating an existing Cypress instance</h1>
+   <h1>Updating an existing Cypress instance</h1>
 <p>To get the latest source code, change to the directory that houses your current code base and do a git pull:</p>
 <pre>cd cypress
 git pull
