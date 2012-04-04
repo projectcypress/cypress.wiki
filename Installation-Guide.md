@@ -205,7 +205,7 @@ from the measures directory:</p>
 <pre>cd measures
 git pull
 bundle update
-bundle exec rake:mongo:reload_bundle
+bundle exec rake mongo:reload_bundle
 </pre>
 
 <p>Once these steps have been taken, you can restart the <a href="#resque">resque workers</a> and the <a href="#webserver">web server</a> as described above.</p>
