@@ -4,7 +4,7 @@
 * Go to the AWS dashboard.
 * Select the EC2 and click Launch Instance:
   * Select Launch Classic Wizard and hit Continue.
-  * Choose the Community AMIs tab and search for Cypress Image (the AMI ID is ami-d56bbebc)
+  * Choose the Community AMIs tab and search for Cypress Project (the AMI ID is ami-20c11a49)
   * From here, mostly just choose all defaults. The only things to change are:
     * Instance Details - The Instance Type needs to be bigger than Micro. Large should be fine.
     * Instance Details - On the page for key/value pairs, add a name to the instance.
