@@ -1,4 +1,4 @@
-Main project website: http://demo.projectcypress.org
+Demonstration website: http://demo.projectcypress.org
 
 Development discussion group:  http://groups.google.com/group/project-cypress-dev
 
