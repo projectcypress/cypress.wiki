@@ -47,7 +47,7 @@ In the output of this command, look under the block labeled eth0, you should fin
 Git is a source control system.  It will be used later to download the Cypress source code.
 
     sudo apt-get install git-core
-  
+
 3. Installing RVM and Ruby 1.9.3
 -------------------------------------------
 
@@ -132,7 +132,7 @@ using the following commands:
     ./configure 
     make
     sudo make install
-  
+
 6. Installing Nokogiri using libxml2 2.8
 -------------------------------------------
 
@@ -140,7 +140,7 @@ Nokogiri is used by Cypress for XML processing and validation and must be instal
 libraries that were installed in step 6.
 
     rvmsudo gem install nokogiri -- --with-xml2-dir=/usr/local/lib --with-xml2-include=/usr/local/include/libxml2
-  
+
 7. Cypress Source Code
 -------------------------------------------
 
@@ -235,3 +235,4 @@ from the ifconfig command.  Open a web browser and enter
 http://&lt;server_ip_address from step 1&gt;/
 
 This should open the Cypress web application.  Click on the "Create New User" link to add a new user and to get started with Cypress
+  
