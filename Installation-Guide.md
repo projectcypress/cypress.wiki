@@ -169,7 +169,7 @@ In addition to the measure bundle, the value sets need to be loaded into Cypress
 **Run the following command to download the measure bundle**
 
     cd /home/cypress/cypress
-    curl -u rdingwell:TestTest1234 http://ec2-23-20-203-25.compute-1.amazonaws.com/bundles/bundle-latest.zip -o bundle-latest.zip 
+    curl -u NLM_USERNAME:NLM_PASSWORD http://ec2-23-20-203-25.compute-1.amazonaws.com/bundles/bundle-latest.zip -o bundle-latest.zip 
    
 You will need an NLM account in order to load value sets from the VSAC service.  
 
