@@ -168,6 +168,7 @@ In addition to the measure bundle, the value sets need to be loaded into Cypress
 
 **Run the following command to download the measure bundle**
 
+    sudo su cypress
     cd /home/cypress/cypress
     curl -u NLM_USERNAME:NLM_PASSWORD http://ec2-23-20-203-25.compute-1.amazonaws.com/bundles/bundle-latest.zip -o bundle-latest.zip 
    
