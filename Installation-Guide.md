@@ -66,15 +66,11 @@ Once you have logged back in, run the following commands.  These will install s
 We will install these dependencies using an admin console.  The admin console can be opened with the following command
 
     sudo bash
-  
-To install RVM and dependencies run the following commands
-
     source /etc/profile.d/rvm.sh
-    rvm pkg install openssl
 
 Next we want to install Ruby 1.9.3 using RVM
 
-    rvm install 1.9.3 --with-openssl-dir=/usr/local/rvm/usr
+    rvm install 1.9.3
   
 If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
   
