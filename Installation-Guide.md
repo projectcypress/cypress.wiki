@@ -19,7 +19,7 @@ http://releases.ubuntu.com/precise/
   
 These instructions were developed against the 64 bit Server install
 
-Installing Ubuntu is a strait forward process, but for more details on installing Ubuntu please visit the following URLs:
+Installing Ubuntu is a fairly strait-forward process, but for more details on installing Ubuntu please visit the following URLs:
 
 **Graphical install using the desktop CD:**
 https://help.ubuntu.com/community/GraphicalInstall
