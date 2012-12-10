@@ -27,10 +27,11 @@ https://help.ubuntu.com/community/GraphicalInstall
 **Installation using the Alternate CD (more configuration options):**
 https://help.ubuntu.com/12.04/installation-guide/index.html
 
-Once Ubuntu has been installed you need to update the Apt packages.  Apt is a software package management system used by Ubuntu.
+Once Ubuntu has been installed you need to update the Apt packages.  Apt is a software package management system used by Ubuntu.  Note: the last command in the group below is only necessary if any packages were actually upgraded.
 
     sudo apt-get update
     sudo apt-get upgrade
+    sudo shutdown -r now
 
 Next you will likely want to install an SSH server.  This will allow you to connect remotely to the machine.
 
