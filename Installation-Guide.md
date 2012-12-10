@@ -93,7 +93,7 @@ Log out, and then log back in again so that the settings RVM installs will be lo
 
 We will install these dependencies using an admin console. The admin console can be opened with the following command:
 
-    sudo -1
+    sudo -i
 
 Next we want to install Ruby 1.9.3 using RVM
 
