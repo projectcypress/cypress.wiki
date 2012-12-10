@@ -11,12 +11,12 @@ The installation will require the installation of the following components
   10. Configure Startup Processes
   11. Configure Passenger / Apache
 
-  1. Installing Ubuntu
+1. Installing Ubuntu
 -------------------------------------------
 
 The ISO for ubuntu 12.04 LTS can be downloaded from the following URL:
 http://releases.ubuntu.com/precise/
-  
+
 These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-12.04.1-server-amd64.iso).
 
 Installing Ubuntu is a fairly straight-forward process, but for more details on installing Ubuntu please visit the following URLs:
@@ -36,11 +36,11 @@ Once Ubuntu has been installed you need to update the Apt packages.  Apt is a s
 Next you will likely want to install an SSH server.  This will allow you to connect remotely to the machine.
 
     sudo apt-get install openssh-server
-  
+
 Once SSH is installed, you can determine the IP address of the machine using the command
 
     ifconfig
-  
+
 In the output of this command, look under the block labelled eth0, you should find an IP address after the label **inet addr:**.
 
 2. Configure Proxy Settings
@@ -98,21 +98,21 @@ We will install these dependencies using an admin console. The admin console ca
 Next we want to install Ruby 1.9.3 using RVM
 
     rvm install 1.9.3-p286
-  
+
 If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
 
 Set ruby version 1.9.3 to be the default version:
 
     rvm --default 1.9.3-p286
-  
+
 Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Cypress source code:
 
     gem install bundler -v '1.2.3'
-  
+
 Close the admin console by running:
 
     exit
-  
+
 setup rvm for the admin user:
 
     rvm use 1.9.3-p286
@@ -127,14 +127,14 @@ MongoDB is the database used by Cypress.  To install MongoDB run the commands:
     sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 7F0CEB10
     sudo apt-get update
     sudo apt-get install mongodb-10gen
-  
+
 To test connection (wait at least 15 seconds to let the db start up), run the command below.  If the command exits with a error about not being able to connect, then reboot, and log back in as the admin user.  Sometimes mongodb fails to create a network socket when it is started immediately after installation.  It should automatically start when the system is rebooted.
 
     mongo
 
 This should output 
 **_MongoDB shell version: 2.2.x_**
-  
+
 Note that the version must read 2.2.0 or later (at the time these instructions were written, the mongodb version was 2.2.2).
 
 Type 'exit' to exit the mongo shell
@@ -225,11 +225,11 @@ Install apache and passenger with the following commands:
     sudo -i
     apt-get install apache2
     gem install passenger -v '3.0.18'
-  
+
 These should be the dependencies required for passenger:
 
     apt-get install libcurl4-openssl-dev apache2-prefork-dev libapr1-dev libaprutil1-dev
-  
+
 Install the apache passenger module.  If you need other dependencies, the installer will tell you:
 
     passenger-install-apache2-module
@@ -252,7 +252,7 @@ Update the apache configuration with the following commands:
     echo 'PassengerRoot /usr/local/rvm/gems/ruby-1.9.3-p286/gems/passenger-3.0.18' >> /etc/apache2/mods-available/cypress.conf
     echo 'PassengerRuby /usr/local/rvm/wrappers/ruby-1.9.3-p286/ruby' >> /etc/apache2/mods-available/cypress.conf
     ln -s ../mods-available/cypress.conf /etc/apache2/mods-enabled/cypress.conf
-  
+
 Restart apache:
 
     service apache2 restart
