@@ -163,6 +163,7 @@ libraries that were installed in step 6.
 
     sudo -i
     gem install nokogiri -v '1.5.5' -- --with-xml2-dir=/usr/local/lib --with-xml2-include=/usr/local/include/libxml2
+    exit
 
 8. Cypress Source Code
 -------------------------------------------
