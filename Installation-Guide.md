@@ -30,6 +30,7 @@ https://help.ubuntu.com/12.04/installation-guide/index.html
 Once Ubuntu has been installed you need to update the Apt packages.  Apt is a software package management system used by Ubuntu.
 
     sudo apt-get update
+    sudo apt-get upgrade
 
 Next you will likely want to install an SSH server.  This will allow you to connect remotely to the machine.
 
