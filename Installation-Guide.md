@@ -55,9 +55,10 @@ Use your favourite text editor to create a file in _/etc/profile.d_ named **http
     https_proxy='http://your.proxy.host.com:your.proxy.port/'
     export http_proxy https_proxy
 
-Set proper permissions on the new file:
+Set proper permissions on the new file, and load the settings into the current environment.  NOTE: the proxy settings will automatically be loaded when a user logs in, but we are manually loading them here, to avoid having to log out and log back in again.
 
     sudo chmod 0644 /etc/profile.d/http_proxy.sh
+    source /etc/profile.d/http_proxy.sh
 
 Make sure that the _sudo_ command will allow the new proxy settings to be passed to commands it launches. This is done by using your text editor to create a file in _the /etc/sudoers.d_ directory named **http_proxy** (no extension) with the following contents:
 
