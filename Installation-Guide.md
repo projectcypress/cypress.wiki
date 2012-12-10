@@ -215,6 +215,7 @@ Configure delayed job to start up on server startup.  At this point, you should 
     echo -e 'start on started mongodb\nstop on stopping mongodb\n\nscript\nexec sudo -u cypress /home/cypress/start_delayed_job.sh >> /tmp/delayed_worker.log 2>&1\nend script\n' > /tmp/delayed_worker.conf
     sudo mv /tmp/delayed_worker.conf /etc/init/delayed_worker.conf
     sudo start delayed_worker
+    exit
 
 11. Configure Passenger / Apache
 -------------------------------------------
