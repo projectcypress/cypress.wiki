@@ -154,6 +154,7 @@ using the following commands:
     ./configure 
     make
     sudo make install
+    cd
 
 7. Installing Nokogiri using libxml2 2.8
 -------------------------------------------
