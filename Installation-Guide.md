@@ -181,6 +181,7 @@ libraries that were installed in step 6.
     cd cypress
     
     bundle install
+    exit
 
 9. Import the measure bundle
 -------------------------------------------
