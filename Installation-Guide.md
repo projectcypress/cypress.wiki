@@ -1,15 +1,15 @@
 The installation will require the installation of the following components
-  1. Ubuntu (these instructions are for Ubuntu version 1204 LTS)
-  2. Git
-  3. RVM and Ruby 1.9.3
-  4. MongoDB
-  5. Libxml2
-  6. Nokogiri
-  7. Cypress Source Code
-  8. Measure definitions and value sets
-  9. Configure Startup Processes
-  10. Configure Passenger / Apache
-
+  1. Ubuntu (these instructions are for Ubuntu version 12.04 LTS)
+  2. Configure Proxy Settings
+  3. Git
+  4. RVM and Ruby 1.9.3
+  5. MongoDB
+  6. Libxml2
+  7. Nokogiri
+  8. Cypress Source Code
+  9. Measure definitions and value sets
+  10. Configure Startup Processes
+  11. Configure Passenger / Apache
 
   1. Installing Ubuntu
 -------------------------------------------
@@ -17,9 +17,9 @@ The installation will require the installation of the following components
 The ISO for ubuntu 12.04 LTS can be downloaded from the following URL:
 http://releases.ubuntu.com/precise/
   
-These instructions were developed against the 64 bit Server install
+These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-12.04.1-server-amd64.iso).
 
-Installing Ubuntu is a fairly strait-forward process, but for more details on installing Ubuntu please visit the following URLs:
+Installing Ubuntu is a fairly straight-forward process, but for more details on installing Ubuntu please visit the following URLs:
 
 **Graphical install using the desktop CD:**
 https://help.ubuntu.com/community/GraphicalInstall
@@ -39,60 +39,83 @@ Once SSH is installed, you can determine the IP address of the machine using the
 
     ifconfig
   
-In the output of this command, look under the block labeled eth0, you should find an IP address under the label inet address.
+In the output of this command, look under the block labelled eth0, you should find an IP address after the label **inet addr:**.
 
-2. Installing Git
+2. Configure Proxy Settings
+-------------------------------------------
+
+This step is only required if the server you are installing Cypress onto needs to go through an HTTP proxy server to reach the internet.  These steps will ensure that the appropriate proxy settings are in place for every user that logs into the system.
+
+Use your favourite text editor to create a file in _/etc/profile.d_ named **http_proxy.sh** with the following contents.  In the sample below, replace _your.proxy.host.com_ with the fully-qualified host name of your proxy server, and _your.proxy.port_ with the port number that the proxy server uses.
+
+    # Set up system-wide HTTP proxy settings for all users
+    http_proxy='http://your.proxy.host.com:your.proxy.port/'
+    https_proxy='http://your.proxy.host.com:your.proxy.port/'
+    export http_proxy https_proxy
+
+Set proper permissions on the new file:
+
+    sudo chmod 0644 /etc/profile.d/http_proxy.sh
+
+Make sure that the _sudo_ command will allow the new proxy settings to be passed to commands it launches. This is done by using your text editor to create a file in _the /etc/sudoers.d_ directory named **http_proxy** (no extension) with the following contents:
+
+    # keep http_proxy environment variables.
+    Defaults env_keep += "http_proxy https_proxy"
+
+Set proper permissions on the new file:
+
+    sudo chmod 0440 /etc/sudoers.d/http_proxy
+
+3. Installing Git
 -------------------------------------------
 
 Git is a source control system.  It will be used later to download the Cypress source code.
 
     sudo apt-get install git-core
 
-3. Installing RVM and Ruby 1.9.3
+4. Installing RVM and Ruby 1.9.3
 -------------------------------------------
 
 RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the Cypress application.
 
-First we will need to install some dependencies
+First we will need to install some dependencies:
 
-    sudo apt-get install build-essential openssl libssl-dev libreadline6 libreadline6-dev curl git-core zlib1g zlib1g-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt-dev autoconf libc6-dev ncurses-dev automake libtool bison subversion pkg-config
+    sudo apt-get install build-essential openssl libssl-dev libreadline6 libreadline6-dev curl zlib1g zlib1g-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt-dev autoconf libc6-dev ncurses-dev automake libtool bison subversion pkg-config
 
 Next install RVM.  This will install RVM for all users
 
-    curl -L get.rvm.io | sudo bash -s stable
+    curl -L get.rvm.io | sudo -i bash -s stable
 
-Once you have logged back in, run the following commands.  These will install some more dependencies.
+Log out, and then log back in again so that the settings RVM installs will be loaded in your environment. Once you have logged back in, run the following commands. These will install some more dependencies.
 
-We will install these dependencies using an admin console.  The admin console can be opened with the following command
+We will install these dependencies using an admin console. The admin console can be opened with the following command:
 
-    sudo bash
-    source /etc/profile.d/rvm.sh
+    sudo -1
 
 Next we want to install Ruby 1.9.3 using RVM
 
-    rvm install 1.9.3
+    rvm install 1.9.3-p286
   
 If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
-  
-Set ruby version 1.9.3 to be the default version
 
-    rvm --default 1.9.3
-  
-Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Cypress source code
+Set ruby version 1.9.3 to be the default version:
 
-    gem install bundler
+    rvm --default 1.9.3-p286
   
-Close the admin console by running
+Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Cypress source code:
+
+    gem install bundler -v '1.2.3'
+  
+Close the admin console by running:
 
     exit
   
-setup rvm for the cypress user
+setup rvm for the admin user:
 
-    source /etc/profile.d/rvm.sh
-    rvm use 1.9.3
-    rvm --default 1.9.3
+    rvm use 1.9.3-p286
+    rvm --default 1.9.3-p286
 
-4. Installing MongoDB
+5. Installing MongoDB
 -------------------------------------------
 
 MongoDB is the database used by Cypress.  To install MongoDB run the commands:
@@ -102,20 +125,20 @@ MongoDB is the database used by Cypress.  To install MongoDB run the commands:
     sudo apt-get update
     sudo apt-get install mongodb-10gen
   
-To test connection (wait at least 15 seconds to let the db start up), run the command:
+To test connection (wait at least 15 seconds to let the db start up), run the command below.  If the command exits with a error about not being able to connect, then reboot, and log back in as the admin user.  Sometimes mongodb fails to create a network socket when it is started immediately after installation.  It should automatically start when the system is rebooted.
 
     mongo
 
 This should output 
-**_MongoDB shell version: 2.2.0_**
+**_MongoDB shell version: 2.2.x_**
   
-Note that the version must read 2.2.0 or later
+Note that the version must read 2.2.0 or later (at the time these instructions were written, the mongodb version was 2.2.2).
 
 Type 'exit' to exit the mongo shell
 
     exit
 
-5. Installing libxml2 2.8 from source
+6. Installing libxml2 2.8 from source
 -------------------------------------------
 
 Libxml2 version 2.8 must be installed for XML processing and validation.  It can be installed from source
@@ -129,103 +152,107 @@ using the following commands:
     make
     sudo make install
 
-6. Installing Nokogiri using libxml2 2.8
+7. Installing Nokogiri using libxml2 2.8
 -------------------------------------------
 
 Nokogiri is used by Cypress for XML processing and validation and must be installed against the libxml2 2.8
 libraries that were installed in step 6.
 
-    rvmsudo gem install nokogiri -- --with-xml2-dir=/usr/local/lib --with-xml2-include=/usr/local/include/libxml2
+    sudo -i
+    gem install nokogiri -v '1.5.5' -- --with-xml2-dir=/usr/local/lib --with-xml2-include=/usr/local/include/libxml2
 
-7. Cypress Source Code
+8. Cypress Source Code
 -------------------------------------------
 
 **add cypress user (only if you did not create the VM with a Cypress user, i.e., when using EC2)**
 
     sudo adduser cypress
     sudo usermod -G sudo cypress
-    sudo su cypress
-    source /etc/profile.d/rvm.sh
+    sudo su - cypress
 
 **Getting the Cypress code**
 
-    cd /home/cypress
     git clone https://github.com/projectcypress/cypress.git
     cd cypress
     
     bundle install
 
-8. Import the measure bundle
+9. Import the measure bundle
 -------------------------------------------
 
-Cypress releases measure bundles that contain the measure artifacts that are needed to begin the certification process
+Cypress releases measure bundles that contain the measure artifacts that are needed to begin the certification process:
 
-In addition to the measure bundle, the value sets need to be loaded into Cypress from the NLM VSAC Service.
+In addition to the measure bundle, the value sets need to be loaded into Cypress from the NLM VSAC Service. _You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
+https://uts.nlm.nih.gov/home.html
 
 **Run the following command to download the measure bundle**
 
-    sudo su cypress
+    sudo su - cypress
     cd /home/cypress/cypress
-    source /etc/profile.d/rvm.sh
     curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-latest.zip -o ../bundle-latest.zip 
-   
-You will need an NLM account in order to load value sets from the VSAC service.  
 
-Register for an account at:
-https://uts.nlm.nih.gov/home.html
-   
-Once you have the bundle and the account you can run the following commands to load the bundle.  Note that the NLM username/password must be entered as part of the third command below
+Once you have the bundle and the account you can run the following commands to load the bundle.  Note that the NLM username/password must be entered as part of the third command below:
 
     cd /home/cypress/cypress
     bundle exec rake bundle:import[/home/cypress/bundle-latest.zip,true] RAILS_ENV=production
     bundle exec rake cypress:cache_valuesets[NLM_USERNAME,NLM_PASSWORD] RAILS_ENV=production
 
-9. Configure Startup Processes
+10. Configure Startup Processes
 -------------------------------------------
 
-Configure delayed job to start up on server startup
+Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the cypress user:
 
-    echo -e '#!/bin/bash\ncd /home/cypress/cypress\n. /usr/local/rvm/scripts/rvm\nbundle exec rake jobs:work RAILS_ENV=production\n' > /tmp/start_delayed_job.sh
-    chmod a+x /tmp/start_delayed_job.sh
-    mv /tmp/start_delayed_job.sh /home/cypress/
+    cd ~
+    echo -e '#!/bin/bash\ncd /home/cypress/cypress\n. /usr/local/rvm/scripts/rvm\nbundle exec rake jobs:work RAILS_ENV=production\n' > start_delayed_job.sh
+    chmod +x start_delayed_job.sh
     
     echo -e 'start on started mongodb\nstop on stopping mongodb\n\nscript\nexec sudo -u cypress /home/cypress/start_delayed_job.sh >> /tmp/delayed_worker.log 2>&1\nend script\n' > /tmp/delayed_worker.conf
     sudo mv /tmp/delayed_worker.conf /etc/init/delayed_worker.conf
     sudo start delayed_worker
 
-10. Configure Passenger / Apache
+11. Configure Passenger / Apache
 -------------------------------------------
 
-Install apache and passenger with the following commangds
+Install apache and passenger with the following commands:
 
-    sudo apt-get install apache2
-    rvmsudo gem install passenger
+    sudo -i
+    apt-get install apache2
+    gem install passenger -v '3.0.18'
   
-These should be the dependencies required for passenger.
+These should be the dependencies required for passenger:
 
-    sudo apt-get install libcurl4-openssl-dev apache2-prefork-dev libapr1-dev libaprutil1-dev
+    apt-get install libcurl4-openssl-dev apache2-prefork-dev libapr1-dev libaprutil1-dev
   
-Install the apache passenger module.  If you need other dependencies, the installer will tell you
+Install the apache passenger module.  If you need other dependencies, the installer will tell you:
 
-    rvmsudo passenger-install-apache2-module
+    passenger-install-apache2-module
 
 The end of the passenger apache module install will tell you to edit two files.
 
 The following set of commands will do those edits for you.  Update the site configuration with:
 
     echo -e '<VirtualHost *:80>\n   DocumentRoot /home/cypress/cypress/public\n   <Directory /home/cypress/cypress/public>\n      AllowOverride all\n      Options -MultiViews\n   </Directory>\n</VirtualHost>\n' > /tmp/default
-    sudo mv /tmp/default /etc/apache2/sites-available/default
+    mv /tmp/default /etc/apache2/sites-available/cypress
 
-Update the apache configuration with the following commands.  The version of passenger in these commands
-may need to be updated if a newer version of passenger is installed in the future.
+Make the default apache site be the cypress provided content:
 
-    sudo sh -c "echo 'LoadModule passenger_module /usr/local/rvm/gems/ruby-1.9.3-p286/gems/passenger-3.0.18/ext/apache2/mod_passenger.so' >> /etc/apache2/apache2.conf"
-    sudo sh -c "echo 'PassengerRoot /usr/local/rvm/gems/ruby-1.9.3-p286/gems/passenger-3.0.18' >> /etc/apache2/apache2.conf"
-    sudo sh -c "echo 'PassengerRuby /usr/local/rvm/wrappers/ruby-1.9.3-p286/ruby' >> /etc/apache2/apache2.conf"
+    rm /etc/apache2/sites-enabled/000-default
+    ln -s ../sites-available/cypress /etc/apache2/sites-enabled/000-default
+
+Update the apache configuration with the following commands:
+
+    echo 'LoadModule passenger_module /usr/local/rvm/gems/ruby-1.9.3-p286/gems/passenger-3.0.18/ext/apache2/mod_passenger.so' > /etc/apache2/mods-available/cypress.conf
+    echo 'PassengerRoot /usr/local/rvm/gems/ruby-1.9.3-p286/gems/passenger-3.0.18' >> /etc/apache2/mods-available/cypress.conf
+    echo 'PassengerRuby /usr/local/rvm/wrappers/ruby-1.9.3-p286/ruby' >> /etc/apache2/mods-available/cypress.conf
+    ln -s ../mods-available/cypress.conf /etc/apache2/mods-enabled/cypress.conf
   
-Restart apache
+Restart apache:
 
-    sudo /etc/init.d/apache2 restart
+    service apache2 restart
+
+Exit the root shell:
+
+    exit
 
 To open the Cypress web app you'll need the server IP address from step 1.  The server IP address was found
 from the ifconfig command.  Open a web browser and enter
@@ -233,4 +260,3 @@ from the ifconfig command.  Open a web browser and enter
 http://&lt;server_ip_address from step 1&gt;/
 
 This should open the Cypress web application.  Click on the "Create New User" link to add a new user and to get started with Cypress
-  
