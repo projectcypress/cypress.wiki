@@ -2,22 +2,30 @@ An instance of The Cypress Certification tool can be started using either an Ama
 
 ## Amazon Machine Image
 An AMI is a virtual machine template that can be used to clone an instance of an Amazon Elastic Compute Cloud virtual machine.  Amazon Virtual machines can be run for a low cost hourly fee (see: http://aws.amazon.com/ec2/pricing/).  You can find instructions on starting up a Cypress V2 AMI at the following link:
-    http://projectcypress.org/documents/Cypress_AMI_Instructions.pdf
+<br><br>
+http://projectcypress.org/documents/Cypress_AMI_Instructions.pdf
 
 You will need an NLM VSAC account to download value set definitions and finalize the installation of the AMI.  You can sign up for an NLM VSAC account at: 
-    https://uts.nlm.nih.gov/home.html
+<br><br>
+https://uts.nlm.nih.gov/home.html
+<br>
+Click the signup link in the upper right of the page
 
 ## Virtual Machine
 A virtual machine (VM) is a software implementation of a computer that executes programs like a physical machine.  Cypress provides a VM image that contains a fully installed instance of the Cypress application.  This VM can be imported into a Virtual Machine infrastructure like VMWare or VirtualBox.  You can download the VM image as an Open Virtualization Format (OVF) file at the following link:
-
-     http://.../
+<br><br>
+http://.../
 
 Once you have started the Cypress VM instance you'll need to SSH into the machine image.  You can connect to the VM image using the following username and password:
 
      Username: ubuntu
      Password: CypressPwd
 
-You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at: https://uts.nlm.nih.gov/home.html
+You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at: 
+<br>
+https://uts.nlm.nih.gov/home.html
+<br>
+Click the signup link in the upper right of the page
 
 Once connected to the VM you need to install the Stage 2 Meaningful Use value sets and measures.  This can be done by running the following command once logged in.
 
