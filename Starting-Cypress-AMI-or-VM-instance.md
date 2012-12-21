@@ -10,7 +10,7 @@ You will need an NLM VSAC account to download value set definitions and finalize
 ## Virtual Machine
 A virtual machine (VM) is a software implementation of a computer that executes programs like a physical machine.  Cypress provides a VM image that contains a fully installed instance of the Cypress application.  This VM can be imported into a Virtual Machine infrastructure like VMWare or VirtualBox.  You can download the VM image as an Open Virtualization Format (OVF) file at the following link:
 
-https://s3.amazonaws.com/Cypress_VM/Cypres_v2_Public_VM.tgz
+https://s3.amazonaws.com/Cypress_VM/Cypress_v2_Public_VM.tgz
 
 Uncompress the above archive somewhere on your local system.  It will create a directory named *Cypress_v2_Public_VM*.  In that directory is a file named *Cypress_v2_Public.ovf*.  That file needs to be opened or imported into your virtualization utility of choice.
 
