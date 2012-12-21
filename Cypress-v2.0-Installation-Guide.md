@@ -23,7 +23,7 @@ Once connected to the VM you need to install the Stage 2 Meaningful Use value se
 
     sudo /home/ubuntu/install_cypress.sh -­‐import -­‐nlm_user <user> -­‐nlm_passwd <pass>
 
-The NLM username and password are those you registered with NLM.  Replace the <user> and <pass> sections above with your NLM username and password.  The password you are prompted for when you run the command is the VM password you logged in with (CypressPwd).  
+The NLM username and password are those you registered with NLM.  Replace the "user" and "pass" sections above with your NLM username and password.  The password you are prompted for when you run the command is the VM password you logged in with (CypressPwd).  
 
 ## Software Source Code Installation
 
