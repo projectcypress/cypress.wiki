@@ -34,8 +34,9 @@ The NLM username and password are those you registered with NLM.  Replace the "u
 
 ## Software Source Code
 
+<!-- 
 **Update:** A script that automates the complete installation of Cypress once a basic Ubuntu install is complete can be downloaded at: https://raw.github.com/projectcypress/cypress/master/contrib/install_cypress.sh  Keep reading until you get to the middle of Step 1, and this written guide will tell you where you can allow the script to carry on.
-
+-->
 The installation will require the installation of the following components
   1. Ubuntu (these instructions are for Ubuntu version 12.04 LTS)
   2. Configure Proxy Settings
