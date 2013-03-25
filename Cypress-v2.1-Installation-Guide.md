@@ -25,7 +25,7 @@ Once connected to the VM you need to install the Stage 2 Meaningful Use value se
 
     cd /home/cypress/cypress
     sudo su cypress
-    wget --user=nlm_username --password=nlm_password http://demo.projectcypress.org/bundles/bundle-latest.zip
+    wget --user=nlm_username --password="nlm_password" http://demo.projectcypress.org/bundles/bundle-latest.zip
     source /usr/local/rvm/scripts/rvm
     bundle exec rake bundle:import[./bundle-latest.zip,false,true] RAILS_ENV=production
 
