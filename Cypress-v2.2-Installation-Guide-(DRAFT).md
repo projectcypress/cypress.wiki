@@ -139,6 +139,7 @@ We will install these dependencies using an admin console. The admin console ca
     sudo -i
 
 Next we want to set the autolibs flag in rvm
+   
     rvm autolibs enable
 
 Next we want to install Ruby 1.9.3 using RVM
