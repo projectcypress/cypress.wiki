@@ -23,8 +23,9 @@ You will need an NLM VSAC account to download value set definitions and finalize
 
 Once connected to the VM you need to install the Stage 2 Meaningful Use value sets and measures.  This can be done by running the following command once logged in, substituing your nlm username and password where relavant. When running the sudo command you will be prompted for the user password (CYpressPwd).  When running the command to download and install the bundle you will be prometed for your NLM username and password.
 
-    cd /home/cypress/cypress
+   
     sudo su - cypress
+    cd /home/cypress/cypress
     
     bundle exec rake cypress:bundle_download_and_install RAILS_ENV=production
 
