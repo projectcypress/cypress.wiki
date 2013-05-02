@@ -21,7 +21,7 @@ Once you have started the Cypress VM instance you'll need to SSH into the machin
 
 You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page
 
-Once connected to the VM you need to install the Stage 2 Meaningful Use value sets and measures.  This can be done by running the following command once logged in, substituing your nlm username and password where relavant. When running the sudo command you will be prompted for the user password (CYpressPwd).  When running the command to download and install the bundle you will be prometed for your NLM username and password.
+Once connected to the VM you need to install the Stage 2 Meaningful Use value sets and measures.  This can be done by running the following command once logged in. When running the sudo command you will be prompted for the user password (CypressPwd).  When running the command to download and install the bundle you will be prompted for your NLM username and password.
 
    
     sudo su - cypress
