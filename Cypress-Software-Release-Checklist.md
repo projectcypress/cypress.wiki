@@ -48,4 +48,5 @@
 
 # Cypress Software Release Communications
 1. Enumerate all Jira issues/features being addressed in this release
-1. Update the change log and provide HTML linking the names of the issues back to Jira https://github.com/projectcypress/cypress/blob/master/CHANGLOG.txt
+1. Introduce enumerated list of features and software defects, with links back to Jira on the release.html page that is part of the Cypress website
+1. Once established, send link to this page to the announcement and talk lists, at least one week prior to a release of the Cypress software
