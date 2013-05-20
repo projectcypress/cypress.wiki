@@ -45,3 +45,7 @@
 1. Clone demo server
 1. Run upgrade instructions on cloned server
 1. Run through application
+
+# Release Communications
+1. Enumerate all Jira issues/features being addressed in this release
+1. Update the change log and provide HTML linking the names of the issues back to Jira https://github.com/projectcypress/cypress/blob/master/CHANGLOG.txt
