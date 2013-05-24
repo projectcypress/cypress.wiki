@@ -1,5 +1,5 @@
 # Prepare Supporting Gems
-1. Merge HDS and QME down to master
+1. Merge health data standards and quality measure engine packages down to master
 1. Run all unit tests
 1. Update version information
 1. Tag with new version
