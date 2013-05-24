@@ -31,6 +31,7 @@
 1. Run through the application
 1. Tar original OVF 
 1. Push to S3
+1. Independently verify that the VM is working with another engineer 
 
 # Prepare Cypress AMI
 1. Create AMI based off of install script
@@ -40,6 +41,7 @@
 1. Install bundle
 1. Run tests 
 1. Run through application 
+1. Independently verify that the AMI is working with another engineer 
 
 # Prepare Demo Server
 1. Clone demo server
