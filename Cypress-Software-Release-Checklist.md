@@ -42,7 +42,7 @@
 1. Launch imported OVF
 1. Install bundle in imported OVF VM
 1. Run all unit tests
-1. Run through application to verify QRDA Cat 1 test and QRDA Cat 3 test
+1. Walk through application as above
 1. Tar original OVF 
 1. Push to S3
 1. Independently verify that the VM is working with another engineer 
