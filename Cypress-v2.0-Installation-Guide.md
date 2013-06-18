@@ -23,7 +23,11 @@ You will need an NLM VSAC account to download value set definitions and finalize
 
 Once connected to the VM you need to install the Stage 2 Meaningful Use value sets and measures.  This can be done by running the following command once logged in.
 
-    sudo /home/ubuntu/install_cypress.sh -­‐import -­‐nlm_user <user> -­‐nlm_passwd "<pass>"
+  cd /home/cypress/cypress
+    sudo su cypress
+    wget --user=nlm_username --password="nlm_password" http://demo.projectcypress.org/bundles/bundle-2.0.1-latest.zip
+    source /usr/local/rvm/scripts/rvm
+    bundle exec rake bundle:import[./bundle-2.0.1-latest.zip,false,true] RAILS_ENV=production
 
 The NLM username and password are those you registered with NLM.  Replace the "user" and "pass" sections above with your NLM username and password.  The password you are prompted for when you run the command is the VM password you logged in with (CypressPwd).  
 
@@ -219,7 +223,7 @@ libraries that were installed in step 6.
 
     git clone https://github.com/projectcypress/cypress.git
     cd cypress
-    
+    git checkout v2.0.0 -b 2.0.0
     bundle install
     exit
 
@@ -235,12 +239,12 @@ https://uts.nlm.nih.gov/home.html
 
     sudo su - cypress
     cd /home/cypress/cypress
-    curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-latest.zip -o ../bundle-latest.zip 
+    curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-2.0.1-latest.zip -o ../bundle-latest.zip 
 
 Once you have the bundle and the account you can run the following commands to load the bundle.  Note that the NLM username/password must be entered as part of the third command below:
 
     cd /home/cypress/cypress
-    bundle exec rake bundle:import[/home/cypress/bundle-latest.zip,true] RAILS_ENV=production
+    bundle exec rake bundle:import[/home/cypress/bundle-2.0.1-latest.zip,true] RAILS_ENV=production
     bundle exec rake cypress:cache_valuesets[NLM_USERNAME,NLM_PASSWORD] RAILS_ENV=production
 
 10. Configure Startup Processes
