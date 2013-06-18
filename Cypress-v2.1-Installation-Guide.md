@@ -240,7 +240,7 @@ https://uts.nlm.nih.gov/home.html
 
     sudo su - cypress
     cd /home/cypress/cypress
-    curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-2.1.0-latest.zip -o ../bundle-latest.zip 
+    curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-2.1.0-latest.zip -o ../bundle-2.1.0-latest.zip 
 
 Once you have the bundle and the account you can run the following commands to load the bundle.  Note that the NLM username/password must be entered as part of the third command below:
 
