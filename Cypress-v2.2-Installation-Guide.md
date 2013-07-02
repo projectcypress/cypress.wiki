@@ -148,13 +148,13 @@ Next we want to set the autolibs flag in rvm
 
 Next we want to install Ruby 1.9.3 using RVM
 
-    rvm install 1.9.3-p392
+    rvm install 1.9.3-p448
 
 If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
 
 Set ruby version 1.9.3 to be the default version:
 
-    rvm --default 1.9.3-p392
+    rvm --default 1.9.3-p448
 
 Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Cypress source code:
 
@@ -166,8 +166,8 @@ Close the admin console by running:
 
 setup rvm for the admin user:
 
-    rvm use 1.9.3-p392
-    rvm --default 1.9.3-p392
+    rvm use 1.9.3-p448
+    rvm --default 1.9.3-p448
 
 5. Installing MongoDB
 -------------------------------------------
