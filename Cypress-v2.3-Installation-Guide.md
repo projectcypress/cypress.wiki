@@ -242,7 +242,7 @@ libraries that were installed in step 6.
 
     git clone https://github.com/projectcypress/cypress.git
     cd cypress
-    git checkout v2.3.0 -b 2.3.0
+    git checkout v2.3.1 -b 2.3.1
     bundle install
     exit
 
