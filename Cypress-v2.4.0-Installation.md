@@ -266,7 +266,7 @@ You will be prompted for your NLM Username and Password to download the bundle.
 
 To install the pre update version of the measures you can install the 2.1.2 measure bundle which contains those versions of the measures.
 
- bundle exec rake cypress:bundle_download_and_install version=2.1.2 RAILS_ENV=production
+    bundle exec rake cypress:bundle_download_and_install version=2.1.2 RAILS_ENV=production
 
     
 10. Configure Startup Processes
