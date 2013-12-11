@@ -1,7 +1,7 @@
 # Prepare Supporting Gems
 1. Merge Health Data Standards (HDS) and Quality Measure Engine (QME) packages down to master
 1. Run all unit tests
-1. Update version information
+1. Update version information on the login page
 1. Tag with new version
 1. Push to github
 1. Release gems
