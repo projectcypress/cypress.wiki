@@ -8,6 +8,7 @@ If you are upgrading an existing Cypress 2.4.0 system you will need to run these
 
     sudo su - cypress
     cd /home/cypress/cypress
+    rm -rf tmp/cache*
 
 ## Patch Instructions
 
