@@ -2,6 +2,7 @@
 
 First follow the [Cypress 2.4.0 install instructions](https://github.com/projectcypress/cypress/wiki/Cypress-v2.4.0-Installation), then follow these detailed commands:
 
+    git checkout Gemfile.lock
     git fetch origin
     git checkout -b 2.4.1 v2.4.1
     bundle install
