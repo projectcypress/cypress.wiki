@@ -7,6 +7,7 @@ First follow the [Cypress 2.4.0 install instructions](https://github.com/project
     git fetch origin
     git checkout -b 2.4.1 v2.4.1
     bundle install
+    bundle update health-data-standards
     sudo service apache2 restart
     sudo stop delayed_worker
     sudo start delayed_worker
