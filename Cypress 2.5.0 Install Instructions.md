@@ -47,7 +47,7 @@ Installing Ubuntu is a fairly straight-forward process, but for more details on 
 https://help.ubuntu.com/community/GraphicalInstall
 
 **Installation using the Alternate CD (more configuration options):**
-https://help.ubuntu.com/12.04/installation-guide/index.html
+https://help.ubuntu.com/14.04/installation-guide/index.html
 
 Once Ubuntu has been installed you need to update the Apt packages.  Apt is a software package management system used by Ubuntu.  Note: the last command in the group below is only necessary if any packages were actually upgraded.
 
