@@ -36,7 +36,7 @@ Once connected to the VM you need to install the Stage 2 Meaningful Use value se
 1. Installing Ubuntu
 -------------------------------------------
 
-The ISO for ubuntu 14.04 LTS can be downloaded from the following URL:
+The ISO for Ubuntu 14.04 LTS can be downloaded from the following URL:
 http://releases.ubuntu.com/trusty/
 
 These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-14.04.1-server-amd64.iso).
@@ -49,7 +49,7 @@ https://help.ubuntu.com/community/GraphicalInstall
 **Installation using the Alternate CD (more configuration options):**
 https://help.ubuntu.com/14.04/installation-guide/index.html
 
-Once Ubuntu has been installed you need to update the Apt packages.  Apt is a software package management system used by Ubuntu.  Note: the last command in the group below is only necessary if any packages were actually upgraded.
+Once Ubuntu has been installed you need to update the Apt packages.  Apt is a software package management system used by Ubuntu. Note: the last command in the group below is only necessary if any packages were actually upgraded.
 
     sudo apt-get update
     sudo apt-get upgrade
@@ -60,12 +60,12 @@ Once Ubuntu has been installed you need to update the Apt packages.  Apt is a s
 
 The script is available at:
 https://raw.github.com/projectcypress/cypress/master/contrib/install_cypress.sh
-The script needs to be run as root, _sudo ./install_cypress.sh_ will work.  Passing a parameter of **--help** will display all the options the script supports.
+The script needs to be run as root, _sudo ./install_cypress.sh_ will work. Passing a parameter of **--help** will display all the options the script supports. If you get a "permission denied" error while trying to run the installation script, you may need to set it as executable, using `chmod +x ./install_cypress.sh`.
 
     su root
-    source <(curl -s http://mywebsite.com/myscript.txt)
+    source <(curl -s https://raw.github.com/projectcypress/cypress/master/contrib/install_cypress.sh)
 
-Also note that while running the installation script you may see a message when installing the mongdb database that it is incompatible.  This is probably erroneous and can be verified after the script has completed by checking that mongo is up and running and is a version that is compatible with Cypress. To do this execute the following when the script has finsihed.
+Also note that while running the installation script you may see a message when installing the mongdb database that it is incompatible.  This is probably erroneous and can be verified after the script has completed by checking that mongo is up and running and is a version that is compatible with Cypress. To do this execute the following when the script has finished.
    
     mongo 
 
@@ -73,7 +73,7 @@ You should see the mongo db console start with a message similar to this:
 
     MongoDB shell version: 2.6.4
 
-Please note that the shell version should be some version of 2.6.*
+Please note that the shell version should be some version of 2.6.*. In order to exit the Mongo shell, type `exit`.
 
 3. Import the measure bundle
 -------------------------------------------
