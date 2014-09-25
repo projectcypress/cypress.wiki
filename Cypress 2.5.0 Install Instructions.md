@@ -1,3 +1,5 @@
+NOTICE: Cypress 2.5.0 DOES NOT support bundle versions older than 2.5.0. If you want to use the 2.4.0 measure bundle with the 2013 measures, use Cypress 2.4.1 found here
+
 An instance of The Cypress v2.5.0 Certification tool can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
 ## Amazon Machine Image
