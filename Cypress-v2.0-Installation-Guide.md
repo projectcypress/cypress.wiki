@@ -1,3 +1,5 @@
+** DEPRECATION WARNING: The install instructions have been deprecated, and may produce incorrect results. Please use a newer version of [Cypress](https://github.com/projectcypress/cypress/wiki), depending on which measure release you plan to use. **
+
 An instance of The Cypress v2.0 Certification tool can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
 ## Amazon Machine Image
