@@ -34,7 +34,9 @@ Once connected to the VM you need to install the Stage 2 Meaningful Use value se
     git checkout -b 2.4.1 v2.4.1
     bundle install
     bundle update health-data-standards
-    bundle exec rake cypress:bundle_download_and_install version=2.4.0 RAILS_ENV=production
+    mkdir bundles && cd bundles
+    wget --http-user=<VSAC_USER> --http_password=<VSAC_PASSWORD> http://demo.projectcypress.org/bundles/bundle-2.4.0.zip
+    bundle exec rake bundle:import["./bundles/bundle-2.4.0.zip",true,true,"*",true,false] RAILS_ENV=production
     sudo service apache2 restart
     sudo stop delayed_worker
     sudo start delayed_worker
