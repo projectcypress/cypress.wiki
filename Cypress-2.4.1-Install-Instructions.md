@@ -7,7 +7,7 @@ An AMI is a virtual machine template that can be used to clone an instance of an
 <br><br>
 http://projectcypress.org/documents/Cypress_AMI_Instructions.pdf
 
-You will need an NLM VSAC account to download value set definitions and finalize the installation of the AMI.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page
+You will need an NLM VSAC account to download value set definitions and finalize the installation of the AMI.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page. Follow the following Virtual Machine instructions to install the bundle and update the Cypress software.
 
 ## Virtual Machine
 A virtual machine (VM) is a software implementation of a computer that executes programs like a physical machine.  Cypress provides a 64bit VM image that contains a fully installed instance of the Cypress application.  This VM can be imported into a Virtual Machine infrastructure like VMWare or VirtualBox.  You can download the VM image as an Open Virtualization Format (OVF) file at the following link:
@@ -30,9 +30,14 @@ Once connected to the VM you need to install the Stage 2 Meaningful Use value se
     cd /home/cypress/cypress
     
     git checkout lib/tasks
+    git fetch origin
+    git checkout -b 2.4.1 v2.4.1
+    bundle install
     bundle update health-data-standards
-    bundle exec rake cypress:bundle_download_and_install RAILS_ENV=production
-
+    bundle exec rake cypress:bundle_download_and_install version=2.4.0 RAILS_ENV=production
+    sudo service apache2 restart
+    sudo stop delayed_worker
+    sudo start delayed_worker
 
 ## Software Source Code
 
