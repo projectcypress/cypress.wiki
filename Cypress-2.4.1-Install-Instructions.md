@@ -1,4 +1,6 @@
-An instance of The Cypress v2.4 Certification tool can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
+**NOTICE: Cypress 2.4.1 DOES NOT support bundle versions newer than 2.4.0. If you want to use the 2.5.0 measure bundle with the 2014 measures, use Cypress 2.5.0 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.5.0-Install-Instructions)**
+
+An instance of The Cypress v2.4.1 Certification tool can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
 ## Amazon Machine Image
 An AMI is a virtual machine template that can be used to clone an instance of an Amazon Elastic Compute Cloud virtual machine.  Amazon Virtual machines can be run for a low cost hourly fee (see: http://aws.amazon.com/ec2/pricing/).  You can find instructions on starting up a Cypress V2 AMI at the following link:
@@ -10,7 +12,7 @@ You will need an NLM VSAC account to download value set definitions and finalize
 ## Virtual Machine
 A virtual machine (VM) is a software implementation of a computer that executes programs like a physical machine.  Cypress provides a 64bit VM image that contains a fully installed instance of the Cypress application.  This VM can be imported into a Virtual Machine infrastructure like VMWare or VirtualBox.  You can download the VM image as an Open Virtualization Format (OVF) file at the following link:
 <br><br>
-https://s3.amazonaws.com/cypress_public/Cypress_v2.4.0_Public_VM.tgz
+https://s3.amazonaws.com/cypress_public/Cypress_v2.4.1_Public_VM.tgz
 
 Note that the VM is 64-bit and will need to be run on a 64-bit infrastructure.
 
@@ -261,15 +263,10 @@ https://uts.nlm.nih.gov/home.html
     sudo su - cypress
     cd /home/cypress/cypress
     bundle update health-data-standards
-    bundle exec rake cypress:bundle_download_and_install RAILS_ENV=production
+    bundle exec rake cypress:bundle_download_and_install version=2.4.0 RAILS_ENV=production
 
 You will be prompted for your NLM Username and Password to download the bundle.
 
-To install the pre update version of the measures you can install the 2.1.2 measure bundle which contains those versions of the measures.
-
-    bundle exec rake cypress:bundle_download_and_install version=2.1.2 RAILS_ENV=production
-
-    
 10. Configure Startup Processes
 -------------------------------------------
 
