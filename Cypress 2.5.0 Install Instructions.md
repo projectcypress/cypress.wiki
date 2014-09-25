@@ -62,8 +62,9 @@ The script is available at:
 https://raw.github.com/projectcypress/cypress/master/contrib/install_cypress.sh
 The script needs to be run as root, _sudo ./install_cypress.sh_ will work. Passing a parameter of **--help** will display all the options the script supports. If you get a "permission denied" error while trying to run the installation script, you may need to set it as executable, using `chmod +x ./install_cypress.sh`.
 
-    su root
-    source <(curl -s https://raw.github.com/projectcypress/cypress/master/contrib/install_cypress.sh)
+    wget https://raw.github.com/projectcypress/cypress/master/contrib/install_cypress.sh
+    chmod +x ./install_cypress.sh
+    sudo ./install_cypress.sh
 
 Also note that while running the installation script you may see a message when installing the mongdb database that it is incompatible.  This is probably erroneous and can be verified after the script has completed by checking that mongo is up and running and is a version that is compatible with Cypress. To do this execute the following when the script has finished.
    
