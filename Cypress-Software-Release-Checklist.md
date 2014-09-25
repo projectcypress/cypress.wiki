@@ -77,5 +77,4 @@
 # Cypress Software Release Communications
 1. Enumerate all Jira issues/features being addressed in this release
 1. Introduce enumerated list of features and software defects, with links back to Jira on the release.html page that is part of the Cypress website
-1. Once established, send link to this page to the announcement and talk lists, at least one week prior to a release of the Cypress software
-1. Develop upgrade instructions to move Cypress v* to Cypress v(*+1) and publish the instructions on the Cypress wiki.
+1. Develop install/upgrade instructions to move Cypress v* to Cypress v(*+1) and publish the instructions on the Cypress wiki. (if applicable)
