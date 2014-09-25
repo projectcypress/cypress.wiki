@@ -1,3 +1,5 @@
+**DEPRECATION WARNING: The install instructions have been deprecated, and may produce incorrect results. Please use a newer version of [Cypress](https://github.com/projectcypress/cypress/wiki), depending on which measure release you plan to use.**
+
 ## Install Clean Version of Cypress v2.4.1 
 
 First follow the [Cypress 2.4.0 install instructions](https://github.com/projectcypress/cypress/wiki/Cypress-v2.4.0-Installation), then follow these detailed commands:
