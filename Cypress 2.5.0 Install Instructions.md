@@ -308,7 +308,7 @@ The following set of commands will do those edits for you.  Update the site con
 
     cat << CYPRESS_SITE_END > /etc/apache2/sites-available/cypress
      <VirtualHost *:80>
-       PassengerRuby /usr/local/rvm/wrappers/ruby-${install_ruby_ver}/ruby
+       PassengerRuby /usr/local/rvm/wrappers/ruby-2.1.2/ruby
        DocumentRoot /home/cypress/cypress/public
        TimeOut 1200
        <Directory /home/cypress/cypress/public>
@@ -327,9 +327,9 @@ Make the default apache site be the cypress provided content:
 Update the apache configuration with the following commands:
 
     cat << PASSENGER_CONF_END > /etc/apache2/mods-available/cypress.conf
-    LoadModule passenger_module /usr/local/rvm/gems/ruby-${install_ruby_ver}/gems/passenger-  ${install_passenger_ver}/ext/apache2/mod_passenger.so
-    PassengerRoot /usr/local/rvm/gems/ruby-${install_ruby_ver}/gems/passenger-${install_passenger_ver}
-    PassengerDefaultRuby /usr/local/rvm/wrappers/ruby-${install_ruby_ver}/ruby
+    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.1.2/gems/passenger-4.0.50/ext/apache2/mod_passenger.so
+    PassengerRoot /usr/local/rvm/gems/ruby-2.1.2/gems/passenger-4.0.50
+    PassengerDefaultRuby /usr/local/rvm/wrappers/ruby-2.1.2/ruby
     PASSENGER_CONF_END
     ln -f -s /etc/apache2/mods-available/cypress.conf /etc/apache2/mods-enabled/cypress.conf
 
