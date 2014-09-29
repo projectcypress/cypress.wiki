@@ -306,8 +306,8 @@ The end of the passenger apache module install will tell you to edit two files.
 
 The following set of commands will do those edits for you.  Update the site configuration with:
 
-   cat << CYPRESS_SITE_END > /etc/apache2/sites-available/cypress
-    <VirtualHost *:80>
+    cat << CYPRESS_SITE_END > /etc/apache2/sites-available/cypress
+     <VirtualHost *:80>
        PassengerRuby /usr/local/rvm/wrappers/ruby-${install_ruby_ver}/ruby
        DocumentRoot /home/cypress/cypress/public
        TimeOut 1200
@@ -317,7 +317,7 @@ The following set of commands will do those edits for you.  Update the site con
           Require all granted
        </Directory>
     </VirtualHost>
-   CYPRESS_SITE_END
+    CYPRESS_SITE_END
 
 Make the default apache site be the cypress provided content:
 
