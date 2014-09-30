@@ -82,16 +82,18 @@ A. Run Install Script
 
 The script is available at: https://raw.github.com/projectcypress/cypress/master/contrib/install_cypress.sh The script needs to be run as root, sudo ./install_cypress.sh will work. Passing a parameter of --help will display all the options the script supports. If you get a "permission denied" error while trying to run the installation script, you may need to set it as executable, using chmod +x ./install_cypress.sh.
 
-wget https://raw.github.com/projectcypress/cypress/master/contrib/install_cypress.sh
-chmod +x ./install_cypress.sh
-sudo ./install_cypress.sh
+    wget https://raw.github.com/projectcypress/cypress/master/contrib/install_cypress.sh
+    chmod +x ./install_cypress.sh
+    sudo ./install_cypress.sh
 
 Also note that while running the installation script you may see a message when installing the mongdb database that it is incompatible. This is probably erroneous and can be verified after the script has completed by checking that mongo is up and running and is a version that is compatible with Cypress. To do this execute the following when the script has finished.
 
-mongo 
+    mongo 
+
 You should see the mongo db console start with a message similar to this:
 
-MongoDB shell version: 2.6.4
+    MongoDB shell version: 2.6.4
+
 Please note that the shell version should be some version of 2.6.*. In order to exit the Mongo shell, type exit.
 
 Import the measure bundle
@@ -362,6 +364,6 @@ Exit the root shell:
 To open the Cypress web app you'll need the server IP address from step 1.  The server IP address was found
 from the ifconfig command.  Open a web browser and enter
 
-http://&lt;server_ip_address&gt;/
+    http://&lt;server_ip_address&gt;/
 
 This should open the Cypress web application.  Click on the "Create New User" link to add a new user and to get started with Cypress
