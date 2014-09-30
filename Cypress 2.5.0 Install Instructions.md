@@ -94,6 +94,23 @@ You should see the mongo db console start with a message similar to this:
 MongoDB shell version: 2.6.4
 Please note that the shell version should be some version of 2.6.*. In order to exit the Mongo shell, type exit.
 
+Import the measure bundle
+-------------------------------------------
+
+Cypress releases measure bundles that contain the measure artifacts that are needed to begin the certification process:  
+
+In addition to the measure bundle, the value sets need to be loaded into Cypress from the NLM VSAC Service. _You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
+https://uts.nlm.nih.gov/home.html
+
+**Run the following command to download  and install the measure bundle**
+
+    sudo su - cypress
+    cd /home/cypress/cypress
+    bundle update health-data-standards
+    bundle exec rake cypress:bundle_download_and_install RAILS_ENV=production
+
+You will be prompted for your NLM Username and Password to download the bundle.
+
 B. Manual Install
 -------------------------------------------
  
