@@ -364,6 +364,6 @@ Exit the root shell:
 To open the Cypress web app you'll need the server IP address from step 1.  The server IP address was found
 from the ifconfig command.  Open a web browser and enter
 
-    http://&lt;server_ip_address&gt;/
+    http://<server_ip_address>/
 
 This should open the Cypress web application.  Click on the "Create New User" link to add a new user and to get started with Cypress
