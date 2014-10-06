@@ -1,5 +1,3 @@
-# Frequently Asked Questions
-
 ## Deleting MongoDB
 To delete the Cypress database from MongoDB, follow the following instructions. 
 
