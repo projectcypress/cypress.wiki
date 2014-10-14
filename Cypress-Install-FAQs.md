@@ -26,9 +26,7 @@ If you see the cypress_production database, type the following command to drop i
 
 The database is now gone, and the 2.5.0 measure bundle can be installed cleanly.
 
-## Cypress 2.5.1 Patch Upgrade
-
-Cypress patch installation instructions
+## Cypress 2.5.1 Patch Installation Instructions
 
 change to Cypress user/Cypress directory:
 
