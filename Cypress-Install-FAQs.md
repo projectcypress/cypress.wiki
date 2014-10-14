@@ -25,3 +25,27 @@ If you see the cypress_production database, type the following command to drop i
     db.dropDatabase()
 
 The database is now gone, and the 2.5.0 measure bundle can be installed cleanly.
+
+## Cypress 2.5.1 Patch Upgrade
+
+Cypress patch installation instructions
+
+change to Cypress user/Cypress directory:
+
+    sudo su - cypress
+    cd ~/cypress
+
+Download the latest code from Git:
+
+    git pull origin master
+
+Install new dependency:
+
+    bundle update quality-measure-engine
+
+Logout of Cypress user, and restart Cypress:
+    
+    logout
+    sudo service apache2 restart
+
+Delete/recreate any affected tests.
