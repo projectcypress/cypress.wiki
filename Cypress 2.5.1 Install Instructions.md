@@ -1,6 +1,6 @@
-**NOTICE: Cypress 2.5.0 requires a clean install of Cypress; it cannot be installed as an upgrade from 2.4.1 or below. It’s best to install Cypress 2.5.0 on a clean operating system, or to use one of the Cypress 2.5.0 VMs.** If you are installing on the same system that was used for Cypress <=2.4.1, the MongoDB database must be deleted before installing the new measure bundle. To delete the database, follow the “Deleting MongoDB” instructions [here](Cypress-Install-FAQs#deleting-mongodb).
+**NOTICE: Cypress 2.5.1 requires a clean install of Cypress; it cannot be installed as an upgrade from 2.4.1 or below. It’s best to install Cypress 2.5.1 on a clean operating system, or to use one of the Cypress 2.5.1 VMs.** If you are installing on the same system that was used for Cypress <=2.4.1, the MongoDB database must be deleted before installing the new measure bundle. To delete the database, follow the “Deleting MongoDB” instructions [here](Cypress-Install-FAQs#deleting-mongodb).
 
-**NOTICE: Cypress 2.5.0 DOES NOT support bundle versions older than 2.5.0. If you want to use the 2.4.0 measure bundle which includes the 2013 measures, use Cypress 2.4.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.4.1-Install-Instructions)**
+**NOTICE: Cypress 2.5.1 DOES NOT support bundle versions older than 2.5.1. If you want to use the 2.4.0 measure bundle which includes the 2013 measures, use Cypress 2.4.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.4.1-Install-Instructions)**
 
 An instance of The Cypress v2.5 Certification tool can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
@@ -14,7 +14,7 @@ You will need an NLM VSAC account to download value set definitions and finalize
 ## Virtual Machine
 A virtual machine (VM) is a software implementation of a computer that executes programs like a physical machine.  Cypress provides a 64bit VM image that contains a fully installed instance of the Cypress application.  This VM can be imported into a Virtual Machine infrastructure like VMWare or VirtualBox.  You can download the VM image as an Open Virtualization Format (OVF) file at the following link:
 <br><br>
-https://s3.amazonaws.com/cypress_public/Cypress_v2.5.0_Public_VM.tgz
+https://s3.amazonaws.com/cypress_public/Cypress_v2.5.1_Public_VM.tgz
 
 Note that the VM is 64-bit and will need to be run on a 64-bit infrastructure.
 
@@ -270,7 +270,7 @@ libraries that were installed in step 6.
 
     git clone https://github.com/projectcypress/cypress.git
     cd cypress
-    git checkout v2.5.0 -b 2.5.0
+    git checkout v2.5.1 -b 2.5.1
     bundle install
     exit
 
