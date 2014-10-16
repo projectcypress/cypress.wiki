@@ -45,5 +45,7 @@ Logout of Cypress user, and restart Cypress:
     
     logout
     sudo service apache2 restart
+    sudo stop delayed_worker
+    sudo start delayed_worker
 
 Delete/recreate any affected tests.
