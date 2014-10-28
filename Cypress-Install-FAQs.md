@@ -35,7 +35,7 @@ change to Cypress user/Cypress directory:
 
 Download the latest code from Git:
 
-    git pull origin master
+    git pull
     git checkout v2.5.1 -b 2.5.1
 
 Install new dependency:
