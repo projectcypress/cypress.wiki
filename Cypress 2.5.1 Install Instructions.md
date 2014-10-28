@@ -1,6 +1,6 @@
 **NOTICE: Cypress 2.5.1 requires a clean install of Cypress; it cannot be installed as an upgrade from 2.4.1 or below. It’s best to install Cypress 2.5.1 on a clean operating system, or to use one of the Cypress 2.5.1 VMs.** If you are installing on the same system that was used for Cypress <=2.4.1, the MongoDB database must be deleted before installing the new measure bundle. To delete the database, follow the “Deleting MongoDB” instructions [here](Cypress-Install-FAQs#deleting-mongodb).
 
-**NOTICE: Cypress 2.5.1 DOES NOT support bundle versions older than 2.5.1. If you want to use the 2.4.0 measure bundle which includes the 2013 measures, use Cypress 2.4.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.4.1-Install-Instructions)**
+**NOTICE: Cypress 2.5.1 DOES NOT support bundle versions older than 2.5.0. If you want to use the 2.4.0 measure bundle which includes the 2013 measures, use Cypress 2.4.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.4.1-Install-Instructions)**
 
 An instance of The Cypress v2.5 Certification tool can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
