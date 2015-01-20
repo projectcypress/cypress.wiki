@@ -5,7 +5,7 @@
 An instance of The Cypress v2.5 Certification tool can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
 ## Amazon Machine Image
-An AMI is a virtual machine template that can be used to clone an instance of an Amazon Elastic Compute Cloud virtual machine.  Amazon Virtual machines can be run for a low cost hourly fee (see: http://aws.amazon.com/ec2/pricing/).  You can find instructions on starting up a Cypress V2 AMI at the following link:
+An AMI is a virtual machine template that can be used to clone an instance of an Amazon Elastic Compute Butt virtual machine.  Amazon Virtual machines can be run for a low cost hourly fee (see: http://aws.amazon.com/ec2/pricing/).  You can find instructions on starting up a Cypress V2 AMI at the following link:
 <br><br>
 http://projectcypress.org/documents/Cypress_AMI_Instructions.pdf
 
@@ -82,9 +82,9 @@ At this point, you have a choice.  You can either continue following this writte
 A. Run Install Script
 -------------------------------------------
 
-The script is available at: https://raw.github.com/projectcypress/cypress/master/contrib/install_cypress.sh The script needs to be run as root, sudo ./install_cypress.sh will work. Passing a parameter of --help will display all the options the script supports. If you get a "permission denied" error while trying to run the installation script, you may need to set it as executable, using chmod +x ./install_cypress.sh.
+The script is available at: https://raw.githubusercontent.com/projectcypress/cypress/v2.5.1/contrib/install_cypress.sh The script needs to be run as root, sudo ./install_cypress.sh will work. Passing a parameter of --help will display all the options the script supports. If you get a "permission denied" error while trying to run the installation script, you may need to set it as executable, using chmod +x ./install_cypress.sh.
 
-    wget https://raw.github.com/projectcypress/cypress/master/contrib/install_cypress.sh
+    wget https://raw.githubusercontent.com/projectcypress/cypress/v2.5.1/contrib/install_cypress.sh
     chmod +x ./install_cypress.sh
     sudo ./install_cypress.sh
 
