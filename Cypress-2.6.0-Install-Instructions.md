@@ -5,7 +5,7 @@
 An instance of The Cypress v2.6 Certification tool can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
 ## Amazon Machine Image
-An AMI is a virtual machine template that can be used to clone an instance of an Amazon Elastic Compute Butt virtual machine.  Amazon Virtual machines can be run for a low cost hourly fee (see: http://aws.amazon.com/ec2/pricing/).  You can find instructions on starting up a Cypress V2 AMI at the following link:
+An AMI is a virtual machine template that can be used to clone an instance of an Amazon Elastic Compute Cloud virtual machine.  Amazon Virtual machines can be run for a low cost hourly fee (see: http://aws.amazon.com/ec2/pricing/).  You can find instructions on starting up a Cypress V2 AMI at the following link:
 <br><br>
 http://projectcypress.org/documents/Cypress_AMI_Instructions.pdf
 
