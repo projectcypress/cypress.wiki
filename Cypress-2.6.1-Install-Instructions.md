@@ -1,4 +1,4 @@
-**NOTICE: Cypress 2.6.1 DOES NOT support bundle versions older than 2.6.1. If you want to use the 2.5.0 measure bundle, use Cypress 2.5.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.5.1-Install-Instructions). If you want to use the 2.4.0 measure bundle which includes the 2013 measures, use Cypress 2.4.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.4.1-Install-Instructions).**
+**NOTICE: Cypress 2.6.1 DOES NOT support bundle versions older than 2.6.0. If you want to use the 2.5.0 measure bundle, use Cypress 2.5.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.5.1-Install-Instructions). If you want to use the 2.4.0 measure bundle which includes the 2013 measures, use Cypress 2.4.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.4.1-Install-Instructions).**
 
 An instance of The Cypress v2.6 Certification tool can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
