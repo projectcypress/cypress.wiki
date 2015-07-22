@@ -31,7 +31,7 @@ Once connected to the VM you need to install the Stage 2 Meaningful Use value se
     
     git checkout lib/tasks
     bundle update health-data-standards
-    bundle exec rake cypress:bundle_download_and_install RAILS_ENV=production
+    bundle exec rake bundle:download_and_install[nil,nil,"2.7.0",true,true,'*'] RAILS_ENV=production
 
 
 ## Software Source Code
