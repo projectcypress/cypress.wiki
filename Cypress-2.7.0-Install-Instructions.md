@@ -290,7 +290,7 @@ https://uts.nlm.nih.gov/home.html
     sudo su - cypress
     cd /home/cypress/cypress
     bundle update health-data-standards
-    curl -s -u <VSAC_USER>:<VSAC_PASSWORD> https://demo.projectcypress.org/bundles/bundle-2.7.0.zip -o ../bundle-2.6.0.zip
+    curl -s -u <VSAC_USER>:<VSAC_PASSWORD> https://demo.projectcypress.org/bundles/bundle-2.7.0.zip -o ../bundle-2.7.0.zip
     bundle exec rake bundle:import["../bundle-2.7.0.zip",true] RAILS_ENV=production
 
     
