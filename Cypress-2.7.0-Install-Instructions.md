@@ -82,7 +82,7 @@ A. Run Install Script
 
 The script is available at: https://raw.githubusercontent.com/projectcypress/cypress/v2.7.0/contrib/install_cypress.sh The script needs to be run as root, sudo ./install_cypress.sh will work. Passing a parameter of --help will display all the options the script supports. If you get a "permission denied" error while trying to run the installation script, you may need to set it as executable, using chmod +x ./install_cypress.sh.
 
-    wget https://raw.githubusercontent.com/projectcypress/cypress/v2.6.0/contrib/install_cypress.sh
+    wget https://raw.githubusercontent.com/projectcypress/cypress/v2.7.0/contrib/install_cypress.sh
     chmod +x ./install_cypress.sh
     sudo ./install_cypress.sh
 
