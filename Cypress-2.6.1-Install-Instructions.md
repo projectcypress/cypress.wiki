@@ -265,8 +265,7 @@ libraries that were installed in step 6.
 **add cypress user (only if you did not create the VM with a Cypress user, i.e., when using EC2)**
 
     sudo adduser cypress
-    sudo usermod -G sudo cypress
-    sudo usermod -G rvm cypress
+    sudo usermod -G sudo,rvm cypress
     sudo su - cypress
 
 **Getting the Cypress code**
