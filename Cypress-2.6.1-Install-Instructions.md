@@ -349,6 +349,11 @@ Make the default apache site be the cypress provided content:
 
 Update the apache configuration with the following commands:
 
+    cat << CYPRESS_MOD_END > /etc/apache2/conf-available/cypress
+    SetEnv SECRET_KEY_BASE `cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 64 | head -n 1`
+    CYPRESS_MOD_END
+    ln -s /etc/apache2/conf-available/cypress /etc/apache2/conf-enabled/cypress.conf
+
     cat << PASSENGER_CONF_END > /etc/apache2/mods-available/cypress.conf
     LoadModule passenger_module /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-4.0.50/buildout/apache2/mod_passenger.so
     PassengerRoot /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-4.0.50
