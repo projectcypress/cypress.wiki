@@ -31,7 +31,7 @@ Once connected to the VM you need to install the Stage 2 Meaningful Use value se
     
     git checkout lib/tasks
     bundle update health-data-standards
-    bundle exec rake bundle:download_and_install version="2.7.0" RAILS_ENV=production
+    bundle exec rake bundle:download_and_install version=2.7.0 RAILS_ENV=production
 
 
 ## Software Source Code
@@ -109,7 +109,7 @@ https://uts.nlm.nih.gov/home.html
     sudo su - cypress
     cd /home/cypress/cypress
     bundle update health-data-standards
-    bundle exec rake bundle:download_and_install[nil,nil,"2.7.0",true,true,'*'] RAILS_ENV=production
+    bundle exec rake bundle:download_and_install version=2.7.0 RAILS_ENV=production
 
 You will be prompted for your NLM Username and Password to download the bundle.
 
@@ -289,7 +289,7 @@ https://uts.nlm.nih.gov/home.html
     sudo su - cypress
     cd /home/cypress/cypress
     bundle update health-data-standards
-    bundle exec rake bundle:download_and_install[nil,nil,"2.7.0",true,true,'*'] RAILS_ENV=production
+    bundle exec rake bundle:download_and_install version=2.7.0 RAILS_ENV=production
 
 You will be prompted for your NLM Username and Password to download the bundle.
     
