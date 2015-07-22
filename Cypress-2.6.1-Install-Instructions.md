@@ -57,7 +57,7 @@ The installation will require the installation of the following components
 The ISO for ubuntu 14.04 LTS can be downloaded from the following URL:
 http://releases.ubuntu.com/trusty/
 
-These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-14.04.1-server-amd64.iso).
+These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-14.04.2-server-amd64.iso).
 
 Installing Ubuntu is a fairly straight-forward process, but for more details on installing Ubuntu please visit the following URLs:
 
