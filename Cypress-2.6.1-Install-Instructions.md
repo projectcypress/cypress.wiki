@@ -111,6 +111,7 @@ https://uts.nlm.nih.gov/home.html
     bundle update health-data-standards
     bundle exec rake bundle:download_and_install[nil,nil,"2.6.0",true,true,'*'] RAILS_ENV=production
 
+You will be prompted for your NLM Username and Password to download the bundle.
 
 B. Manual Install
 -------------------------------------------
@@ -290,7 +291,8 @@ https://uts.nlm.nih.gov/home.html
     bundle update health-data-standards
     bundle exec rake bundle:download_and_install[nil,nil,"2.7.0",true,true,'*'] RAILS_ENV=production
 
-    
+You will be prompted for your NLM Username and Password to download the bundle.
+ 
 10. Configure Startup Processes
 -------------------------------------------
 
