@@ -1,4 +1,4 @@
-**NOTICE: Cypress 2.7.0 DOES NOT support bundle versions older than 2.7.0. If you want to use the 2.6.0 measure bundle, use Cypress 2.6.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.6.1-Install-Instructions).
+**NOTICE: Cypress 2.7.0 DOES NOT support bundle versions older than 2.7.0. Cypress 2.7.0 is not available for certification because the 2014 Certification Edition only applies to the current HL7 QRDA R2 specification. This version is a tool for testing the 2015 measure specifications and the new QRDA R3 requirements for CMS submissions.** If you want to use the 2.6.0 measure bundle, use Cypress 2.6.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.6.1-Install-Instructions).
 
 An instance of The Cypress v2.7 can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
