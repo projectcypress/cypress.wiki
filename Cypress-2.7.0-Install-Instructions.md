@@ -1,6 +1,6 @@
-**NOTICE: Cypress 2.7.0 DOES NOT support bundle versions older than 2.7.0. If you want to use the 2.6.0 measure bundle, use Cypress 2.6.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.6.1-Install-Instructions). If you want to use the 2.5.0 measure bundle, use Cypress 2.5.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.5.1-Install-Instructions). If you want to use the 2.4.0 measure bundle which includes the 2013 measures, use Cypress 2.4.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.4.1-Install-Instructions).**
+**NOTICE: Cypress 2.7.0 DOES NOT support bundle versions older than 2.7.0. If you want to use the 2.6.0 measure bundle, use Cypress 2.6.1 found [here](https://github.com/projectcypress/cypress/wiki/Cypress-2.6.1-Install-Instructions).
 
-An instance of The Cypress v2.7 Certification tool can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
+An instance of The Cypress v2.7 can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
 ## Amazon Machine Image
 An AMI is a virtual machine template that can be used to clone an instance of an Amazon Elastic Compute Cloud virtual machine.  Amazon Virtual machines can be run for a low cost hourly fee (see: http://aws.amazon.com/ec2/pricing/).  You can find instructions on starting up a Cypress V2 AMI at the following link:
@@ -28,9 +28,6 @@ Once connected to the VM you need to install the Stage 2 Meaningful Use value se
    
     sudo su - cypress
     cd /home/cypress/cypress
-    
-    git checkout lib/tasks
-    bundle update health-data-standards
     bundle exec rake bundle:download_and_install version=2.7.0 RAILS_ENV=production
 
 
@@ -108,7 +105,6 @@ https://uts.nlm.nih.gov/home.html
 
     sudo su - cypress
     cd /home/cypress/cypress
-    bundle update health-data-standards
     bundle exec rake bundle:download_and_install version=2.7.0 RAILS_ENV=production
 
 You will be prompted for your NLM Username and Password to download the bundle.
@@ -288,7 +284,6 @@ https://uts.nlm.nih.gov/home.html
 
     sudo su - cypress
     cd /home/cypress/cypress
-    bundle update health-data-standards
     bundle exec rake bundle:download_and_install version=2.7.0 RAILS_ENV=production
 
 You will be prompted for your NLM Username and Password to download the bundle.
