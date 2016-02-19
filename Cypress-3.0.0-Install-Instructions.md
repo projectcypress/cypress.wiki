@@ -1,10 +1,8 @@
 **NOTICE: Cypress 3.0.0 is under active development. If you discover issues, please submit them to (https://github.com/projectcypress/cypress/issues). It only supports the updated 2015 Measure Bundle (bundle-3.0-alpha_20160211.zip)**
 
-An instance of The Cypress v2.6.1 Certification tool can be created via installation from Software Source Code.  An Amazon Machine Image (AMI) and a virtual machine (VM) will be provided by the end of February. The AMI and VM methods will allow you to easily start up an instance of the Cypress application.
+An instance of The Cypress v3.0.0 Certification tool can be created via installation from Software Source Code.  An Amazon Machine Image (AMI) and a virtual machine (VM) will be provided by the end of February. The AMI and VM methods will allow you to easily start up an instance of the Cypress application.
 
 ## Software Source Code
-
-There are two options for installing Cypress v2.6.1 from source code.
 
 The installation will require the installation of the following components
   1. Ubuntu (these instructions are for Ubuntu version 14.04 LTS)
@@ -42,48 +40,7 @@ Once Ubuntu has been installed you need to update the software on the computer u
     sudo shutdown -r now
 
 
-At this point, you have a choice.  You can either continue following this written guide to manually install the Cypress application, or you can download a script that will install all of the required software components. To use the install script, follow instruction
-
-
-A. Run Install Script
--------------------------------------------
-
-The script is available at: https://raw.githubusercontent.com/projectcypress/cypress/v2.6.1/contrib/install_cypress.sh The script needs to be run as root, sudo ./install_cypress.sh will work. Passing a parameter of --help will display all the options the script supports. If you get a "permission denied" error while trying to run the installation script, you may need to set it as executable, using chmod +x ./install_cypress.sh.
-
-    wget https://raw.githubusercontent.com/projectcypress/cypress/v2.6.1/contrib/install_cypress.sh
-    chmod +x ./install_cypress.sh
-    sudo ./install_cypress.sh
-
-Also note that while running the installation script you may see a message when installing the mongdb database that it is incompatible. This is probably erroneous and can be verified after the script has completed by checking that mongo is up and running and is a version that is compatible with Cypress. To do this execute the following when the script has finished.
-
-    mongo 
-
-You should see the mongo db console start with a message similar to this:
-
-    MongoDB shell version: 2.6.4
-
-Please note that the shell version should be some version of 2.6.*. In order to exit the Mongo shell, type exit.
-
-Import the measure bundle
--------------------------------------------
-
-Cypress releases measure bundles that contain the measure artifacts that are needed to begin the certification process:  
-
-In addition to the measure bundle, the value sets need to be loaded into Cypress from the NLM VSAC Service. _You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
-https://uts.nlm.nih.gov/home.html
-
-**Run the following command to download  and install the measure bundle**
-
-    sudo su - cypress
-    cd /home/cypress/cypress
-    bundle exec rake bundle:download_and_install version=2.6.0 RAILS_ENV=production
-
-You will be prompted for your NLM Username and Password to download the bundle.
-
-B. Manual Install
--------------------------------------------
- 
-Now on with the manual install process. You will likely want to install an SSH server.  This will allow you to connect remotely to the machine.
+You will likely want to install an SSH server.  This will allow you to connect remotely to the machine.
 
     sudo apt-get install openssh-server
 
