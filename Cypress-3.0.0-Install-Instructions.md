@@ -190,6 +190,7 @@ Once you have an NLM, go to https://demo.projectcypress.org/bundles. You will be
 
     sudo su - cypress
     cd /home/cypress/cypress
+    bundle update health-data-standards
     bundle exec rake bundle:import['/path/to/bundle',true,true,'*',true,false]
 
 Replace '/path/to/bundle' with the path of your downloaded bundle, keeping the quotation marks.
