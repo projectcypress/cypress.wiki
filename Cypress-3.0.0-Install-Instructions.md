@@ -227,10 +227,14 @@ Replace '/path/to/bundle' with the path of your downloaded bundle, keeping the q
 10. Configure Startup Processes
 -------------------------------------------
 
-Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the cypress user:
+Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the cypress user.
+
+This line sets up a Devise "secret key" that's used to generate cookies. It's needed in a couple of places in the app: the delayed job worker (so the worker will run) and the Cypress user's .bashrc file (so that user can run Rake tasks, and so the environment variable gets into the application).
+    devise_key=`cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 64 | head -n 1`
 
     cd ~
-    echo -e '#!/bin/bash\ncd /home/cypress/cypress\n. /usr/local/rvm/scripts/rvm\nbundle exec rake jobs:work RAILS_ENV=production\n' > start_delayed_job.sh
+    echo -e 'export DEVISE_SECRET_KEY=${devise_key}\n' >> ~/.bashrc
+    echo -e '#!/bin/bash\ncd /home/cypress/cypress\n. /usr/local/rvm/scripts/rvm\nbundle exec rake jobs:work RAILS_ENV=production DEVISE_SECRET_KEY=${devise_key}\n' > start_delayed_job.sh
     chmod +x start_delayed_job.sh
     
     echo -e 'start on started mongod\nstop on stopping mongod\n\nscript\nexec sudo -u cypress /home/cypress/start_delayed_job.sh >> /tmp/delayed_worker.log 2>&1\nend script\n' > /tmp/delayed_worker.conf
@@ -283,6 +287,7 @@ Update the apache configuration with the following commands:
     cat << CYPRESS_MOD_END > /etc/apache2/conf-available/cypress
     SetEnv SECRET_KEY_BASE `cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 64 | head -n 1`
     CYPRESS_MOD_END
+    SetEnv 
     ln -s /etc/apache2/conf-available/cypress /etc/apache2/conf-enabled/cypress.conf
 
     cat << PASSENGER_CONF_END > /etc/apache2/mods-available/cypress.conf
