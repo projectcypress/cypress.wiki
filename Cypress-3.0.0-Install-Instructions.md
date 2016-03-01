@@ -1,6 +1,6 @@
 **NOTICE: Cypress 3.0.0 is under active development. If you discover issues, please submit them to (https://github.com/projectcypress/cypress/issues). It only supports the updated 2015 Measure Bundle (bundle-2015-alpha-20160224.zip)**
 
-An instance of The Cypress v3.0.0 Certification tool can be created via installation from Software Source Code.  An Amazon Machine Image (AMI) and a virtual machine (VM) will be provided by the end of February. The AMI and VM methods will allow you to easily start up an instance of the Cypress application.
+An instance of The Cypress v3 application can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
 ## Amazon Machine Image
 An AMI is a virtual machine template that can be used to clone an instance of an Amazon Elastic Compute Cloud virtual machine.  Amazon Virtual machines can be run for a low cost hourly fee (see: http://aws.amazon.com/ec2/pricing/).  You can find instructions on starting up a Cypress V3 AMI at the following link:
