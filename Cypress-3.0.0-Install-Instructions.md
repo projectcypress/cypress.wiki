@@ -2,6 +2,13 @@
 
 An instance of The Cypress v3.0.0 Certification tool can be created via installation from Software Source Code.  An Amazon Machine Image (AMI) and a virtual machine (VM) will be provided by the end of February. The AMI and VM methods will allow you to easily start up an instance of the Cypress application.
 
+## Amazon Machine Image
+An AMI is a virtual machine template that can be used to clone an instance of an Amazon Elastic Compute Cloud virtual machine.  Amazon Virtual machines can be run for a low cost hourly fee (see: http://aws.amazon.com/ec2/pricing/).  You can find instructions on starting up a Cypress V3 AMI at the following link:
+<br><br>
+http://projectcypress.org/documents/Cypress_AMI_Instructions.pdf
+
+You will need an NLM VSAC account to download value set definitions and finalize the installation of the AMI.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page
+
 ## Virtual Machine
 A virtual machine (VM) is a software implementation of a computer that executes programs like a physical machine.  Cypress provides a 64bit VM image that contains a fully installed instance of the Cypress application.  This VM can be imported into a Virtual Machine infrastructure like VMWare or VirtualBox.  You can download the VM image as an Open Virtualization Format (OVF) file at the following link:
 <br><br>
