@@ -146,7 +146,7 @@ Set ruby version 2.2.3 to be the default version:
 
 Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Cypress source code:
 
-    gem install bundler -v '1.6.3'
+    gem install bundler -v '1.11.2'
 
 Close the admin console by running:
 
@@ -154,7 +154,7 @@ Close the admin console by running:
 
 setup rvm for the admin user:
 
-    rvm use 2.2.
+    rvm use 2.2.3
     rvm --default 2.2.3
 
 5. Installing MongoDB
