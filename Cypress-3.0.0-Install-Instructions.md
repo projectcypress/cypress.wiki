@@ -1,4 +1,4 @@
-**NOTICE: Cypress 3.0.0 is under active development. If you discover issues, please submit them to (https://github.com/projectcypress/cypress/issues). It only supports the updated 2015 Measure Bundle (bundle-3.0-alpha_20160211.zip)**
+**NOTICE: Cypress 3.0.0 is under active development. If you discover issues, please submit them to (https://github.com/projectcypress/cypress/issues). It only supports the updated 2015 Measure Bundle (bundle-2015-alpha_20160224.zip)**
 
 An instance of The Cypress v3.0.0 Certification tool can be created via installation from Software Source Code.  An Amazon Machine Image (AMI) and a virtual machine (VM) will be provided by the end of February. The AMI and VM methods will allow you to easily start up an instance of the Cypress application.
 
