@@ -162,7 +162,7 @@ setup rvm for the admin user:
 
 MongoDB is the database used by Cypress.  To install MongoDB run the commands:
 
-    sudo sh -c "echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' >> /etc/apt/sources.list"
+    sudo sh -c "echo 'deb http://repo.mongodb.org/apt/ubuntu trusty/mongodb-org/3.0 multiverse' >> /etc/apt/sources.list"
     sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 7F0CEB10
     sudo apt-get update
     sudo apt-get install -y mongodb-org
