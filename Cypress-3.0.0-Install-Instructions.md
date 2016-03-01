@@ -2,6 +2,28 @@
 
 An instance of The Cypress v3.0.0 Certification tool can be created via installation from Software Source Code.  An Amazon Machine Image (AMI) and a virtual machine (VM) will be provided by the end of February. The AMI and VM methods will allow you to easily start up an instance of the Cypress application.
 
+## Virtual Machine
+A virtual machine (VM) is a software implementation of a computer that executes programs like a physical machine.  Cypress provides a 64bit VM image that contains a fully installed instance of the Cypress application.  This VM can be imported into a Virtual Machine infrastructure like VMWare or VirtualBox.  You can download the VM image as an Open Virtualization Format (OVF) file at the following link:
+<br><br>
+https://s3.amazonaws.com/cypress_public/Cypress_v3.0.0alpha3_Public_VM.tgz
+
+Note that the VM is 64-bit and will need to be run on a 64-bit infrastructure.
+
+Once you have started the Cypress VM instance you'll need to SSH into the machine image.  You can connect to the VM image using the following username and password:
+
+     Username: ubuntu
+     Password: CypressPwd
+
+You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the 'Sign Up' link in the upper right of the page.
+
+Once connected to the VM you need to install the Stage 2 Meaningful Use value sets and measures.  This can be done by running the following command once logged in. When running the sudo command you will be prompted for the user password (CypressPwd).  When running the command to download and install the bundle you will be prompted for your NLM username and password.
+
+   
+    sudo su - cypress
+    cd /home/cypress/cypress
+    bundle exec rake bundle:download_and_install version=2.7.0 RAILS_ENV=production
+
+
 ## Software Source Code
 
 The installation will require the installation of the following components
