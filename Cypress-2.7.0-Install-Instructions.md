@@ -10,7 +10,7 @@ http://projectcypress.org/documents/Cypress_AMI_Instructions.pdf
 You will need an NLM VSAC account to download value set definitions and finalize the installation of the AMI.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page
 
 ## Virtual Machine
-A virtual machine (VM) is a software implementation of a computer that executes programs like a physical machine.  Cypress provides a 64bit VM image that contains a fully installed instance of the Cypress application.  This VM can be imported into a Virtual Machine infrastructure like VMWare or VirtualBox.  You can download the VM image as an Open Virtualization Format (OVF) file at the following link:
+A virtual machine (VM) is a software implementation of a computer that executes programs like a physical machine.  Cypress provides a 64bit VM image that contains a fully installed instance of the Cypress application.  This VM can be imported into a Virtual Machine infrastructure like VMWare or VirtualBox.  You can download the VM image as a tarred and gzipped Open Virtualization Format (OVF) file at the following link:
 <br><br>
 https://s3.amazonaws.com/cypress_public/Cypress_v2.7.0_Public_VM.tgz
 
