@@ -206,7 +206,7 @@ Cypress releases measure bundles that contain the measure artifacts that are nee
 In addition to the measure bundle, the value sets need to be loaded into Cypress from the NLM VSAC Service. _You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
 https://uts.nlm.nih.gov/home.html
 
-Once you have an NLM, go to https://demo.projectcypress.org/bundles. You will be prompted for your NLM credentials. Manually download the bundle called 'bundle-2015-alpha-20160224.zip'. Note the full path for the following steps:
+Once you have an NLM user account, go to https://demo.projectcypress.org/bundles. You will be prompted for your NLM credentials. Manually download the bundle called 'bundle-2015-alpha-20160224.zip'. Note the full path for the following steps:
 
 **Run the following commands import the measure bundle**
 
