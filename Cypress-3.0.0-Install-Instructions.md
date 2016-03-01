@@ -172,9 +172,9 @@ To test connection (wait at least 15 seconds to let the db start up), run the co
     mongo
 
 This should output 
-**_MongoDB shell version: 3.2.x_**
+**_MongoDB shell version: 3.0.x_**
 
-Note that the version should read 3.2.0 or later.
+Note that the version should read 3.0.9 or later.
 
 Type 'exit' to exit the mongo shell
 
@@ -194,7 +194,7 @@ Type 'exit' to exit the mongo shell
 
     git clone https://github.com/projectcypress/cypress.git
     cd cypress
-    git checkout v3.0.0alpha1 -b 3.0.0
+    git checkout v3.0.0alpha3 -b 3.0.0
     bundle install
     exit
 
