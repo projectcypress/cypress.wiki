@@ -10,8 +10,8 @@ Connect to the Cypress server via a command line, and navigate to the directory 
 * `cd cypress/`
 
 Next, fetch the updated code from Cypress's GitHub repository, and check out the latest tagged release:
-`git fetch`
-`git checkout v3.0.0alpha4 -b 3.0.0alpha4`
+* `git fetch`
+* `git checkout v3.0.0alpha4 -b 3.0.0alpha4`
 
 ### Update system and database
 Next, you'll have to install updates to the RubyGems used by Cypress:
