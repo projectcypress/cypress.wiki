@@ -10,22 +10,28 @@ Connect to the Cypress server via a command line, and navigate to the directory 
 * `cd cypress/`
 
 Next, fetch the updated code from Cypress's GitHub repository, and check out the latest tagged release:
-* `git fetch`
-* `git checkout v3.0.0alpha4 -b 3.0.0alpha4`
+
+`git fetch`
+
+`git checkout v3.0.0alpha4 -b 3.0.0alpha4`
 
 ### Update system and database
 Next, you'll have to install updates to the RubyGems used by Cypress:
+
 `bundle install`
 
 ### Update `Product` models
 In Cypress v3 alpha 4, the `Product` model needs to have a `Bundle` assigned to it, as we implemented multi-bundle support, for when we release more bundles. This can be accomplished by issuing the following commands in the `cypress` directory:
+
 `rails console production`
 
 `Product.update_all(:bundle => Bundle.all.first.id)`
 
 ### Restart the server
 Lastly, restart the server, to ensure that all components update. This can be accomplished on the Cypress VM/AMI by issuing the following commands:
-* `exit` (gets you out of the `cypress` user)
-* `sudo shutdown -r now` (restarts the server)
+
+`exit` (gets you out of the `cypress` user)
+
+`sudo shutdown -r now` (restarts the server)
 
 Then, once the server has completed its restart, navigate to `http://<ip_of_server>` in your browser and ensure that the Cypress login page appears.
