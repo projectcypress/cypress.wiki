@@ -12,7 +12,7 @@ You will need an NLM VSAC account to download value set definitions and finalize
 ## Virtual Machine
 A virtual machine (VM) is a software implementation of a computer that executes programs like a physical machine.  Cypress provides a 64bit VM image that contains a fully installed instance of the Cypress application.  This VM can be imported into a Virtual Machine infrastructure like VMWare or VirtualBox.  You can download the VM image as an Open Virtualization Format (OVF) file at the following link:
 <br><br>
-https://s3.amazonaws.com/cypress_public/Cypress_v3.0.0alpha3_Public_VM.tgz
+https://s3.amazonaws.com/cypress_public/Cypress_v3.0.0alpha4_Public_VM.tgz
 
 Note that the VM is 64-bit and will need to be run on a 64-bit infrastructure.
 
@@ -201,7 +201,7 @@ Type 'exit' to exit the mongo shell
 
     git clone https://github.com/projectcypress/cypress.git
     cd cypress
-    git checkout v3.0.0alpha3 -b 3.0.0
+    git checkout v3.0.0alpha4 -b 3.0.0
     bundle install
     exit
 
