@@ -1,4 +1,4 @@
-**NOTICE: Cypress 3.0.0 is under active development. If you discover issues, please submit them to (https://github.com/projectcypress/cypress/issues). It only supports the updated 2015 Measure Bundle (bundle-2015-alpha-20160224.zip)**
+**NOTICE: Cypress 3.0.0 is under active development. If you discover issues, please submit them to (https://github.com/projectcypress/cypress/issues). It only supports the updated 2015 Measure Bundle (bundle-2015-alpha-20160512.zip)**
 
 An instance of The Cypress v3 application can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
@@ -12,7 +12,7 @@ You will need an NLM VSAC account to download value set definitions and finalize
 ## Virtual Machine
 A virtual machine (VM) is a software implementation of a computer that executes programs like a physical machine.  Cypress provides a 64bit VM image that contains a fully installed instance of the Cypress application.  This VM can be imported into a Virtual Machine infrastructure like VMWare or VirtualBox.  You can download the VM image as an Open Virtualization Format (OVF) file at the following link:
 <br><br>
-https://s3.amazonaws.com/cypress_public/Cypress_v3.0.0alpha4_Public_VM.tgz
+https://s3.amazonaws.com/cypress_public/Cypress_v3.0.0alpha5_Public_VM.tgz
 
 Note that the VM is 64-bit and will need to be run on a 64-bit infrastructure.
 
@@ -28,7 +28,7 @@ Once connected to the VM you need to install the Stage 2 Meaningful Use value se
    
     sudo su - cypress
     cd /home/cypress/cypress
-    bundle exec rake bundle:download_and_install version=2015-alpha-20160224 RAILS_ENV=production
+    bundle exec rake bundle:download_and_install version=2015-alpha-20160512 RAILS_ENV=production
 
 
 ## Software Source Code
@@ -201,7 +201,7 @@ Type 'exit' to exit the mongo shell
 
     git clone https://github.com/projectcypress/cypress.git
     cd cypress
-    git checkout v3.0.0alpha4 -b 3.0.0
+    git checkout v3.0.0alpha5 -b 3.0.0
     bundle install
     exit
 
@@ -213,7 +213,7 @@ Cypress releases measure bundles that contain the measure artifacts that are nee
 In addition to the measure bundle, the value sets need to be loaded into Cypress from the NLM VSAC Service. _You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
 https://uts.nlm.nih.gov/home.html
 
-Once you have an NLM user account, go to https://demo.projectcypress.org/bundles. You will be prompted for your NLM credentials. Manually download the bundle called 'bundle-2015-alpha-20160224.zip'. Note the full path for the following steps:
+Once you have an NLM user account, go to https://demo.projectcypress.org/bundles. You will be prompted for your NLM credentials. Manually download the bundle called 'bundle-2015-alpha-20160512.zip'. Note the full path for the following steps:
 
 **Run the following commands import the measure bundle**
 
