@@ -6,7 +6,7 @@ If you've already installed an earlier version of Cypress, the upgrade process i
 Connect to the Cypress server via a command line, and navigate to the directory where the Cypress code is located. For the Cypress-provided VMs/AMIs, the following will get you to the directory:
 
 * `ssh ubuntu@<ip_of_server>`
-* `sudo su - cypress` (note: will need to put in the password for the `ubuntu` user; by default this is `cypressPwd`)
+* `sudo su - cypress` (note: will need to put in the password for the `ubuntu` user; by default this is `CypressPwd`)
 * `cd cypress/`
 
 Next, fetch the updated code from Cypress's GitHub repository, and check out the latest tagged release:
