@@ -234,7 +234,7 @@ This line sets up a Devise "secret key" that's used to generate cookies. It's ne
 
     cd ~
     echo -e 'export DEVISE_SECRET_KEY=${devise_key}\n' >> ~/.bashrc
-    echo -e '#!/bin/bash\ncd /home/cypress/cypress\n. /usr/local/rvm/scripts/rvm\nmkdir -p ./tmp/delayed_pids\n./bin/delayed_job start -n 3 RAILS_ENV=production DEVISE_SECRET_KEY=${devise_key}\n' > start_delayed_job.sh
+    echo -e '#!/bin/bash\ncd /home/cypress/cypress\n. /usr/local/rvm/scripts/rvm\nmkdir -p ./tmp/delayed_pids\nRAILS_ENV=production DEVISE_SECRET_KEY=${devise_key} ./bin/delayed_job start -n 3\n' > start_delayed_job.sh
     chmod +x start_delayed_job.sh
     
     echo -e 'start on started mongod\nstop on stopping mongod\n\nscript\nexec sudo -u cypress /home/cypress/start_delayed_job.sh >> /tmp/delayed_worker.log 2>&1\nend script\n' > /tmp/delayed_worker.conf
