@@ -13,7 +13,7 @@ Next, fetch the updated code from Cypress's GitHub repository, and check out the
 
 `git fetch`
 
-`git checkout v3.0.0alpha5 -b 3.0.0alpha5`
+`git checkout v3.0.0alpha6 -b 3.0.0alpha6`
 
 ### Update system and database
 Next, you'll have to install updates to the RubyGems used by Cypress:
