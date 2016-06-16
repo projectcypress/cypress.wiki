@@ -220,7 +220,7 @@ Once you have an NLM user account, go to https://demo.projectcypress.org/bundles
     sudo su - cypress
     cd /home/cypress/cypress
     bundle update health-data-standards
-    bundle exec rake bundle:import['/path/to/bundle',true,true,'*',true,false]
+    bundle exec rake bundle:import['/path/to/bundle',true,true,'*',true,false] RAILS_ENV=production
 
 Replace '/path/to/bundle' with the path of your downloaded bundle, keeping the quotation marks.
  
