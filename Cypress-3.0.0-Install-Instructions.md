@@ -1,4 +1,4 @@
-**NOTICE: Cypress 3.0.0 is under active development. If you discover issues, please submit them to (https://github.com/projectcypress/cypress/issues). It only supports the updated 2015 Measure Bundle (bundle-2015-alpha-20160512.zip)**
+**NOTICE: Cypress 3.0.0 is under active development. If you discover issues, please submit them to (https://github.com/projectcypress/cypress/issues). It only supports the updated 2015 Measure Bundle (bundle-2015-beta-20160623.zip) and the new 2016 Measure Bundle (bundle-2016-beta-20160623.zip)**
 
 An instance of The Cypress v3 application can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
@@ -12,7 +12,7 @@ You will need an NLM VSAC account to download value set definitions and finalize
 ## Virtual Machine
 A virtual machine (VM) is a software implementation of a computer that executes programs like a physical machine.  Cypress provides a 64bit VM image that contains a fully installed instance of the Cypress application.  This VM can be imported into a Virtual Machine infrastructure like VMWare or VirtualBox.  You can download the VM image as an Open Virtualization Format (OVF) file at the following link:
 <br><br>
-https://s3.amazonaws.com/cypress_public/Cypress_v3.0.0alpha6_Public_VM.tgz
+https://s3.amazonaws.com/cypress_public/Cypress_v3.0.0beta1_Public_VM.tgz
 
 Note that the VM is 64-bit and will need to be run on a 64-bit infrastructure.
 
@@ -28,7 +28,7 @@ Once connected to the VM you need to install the Stage 2 Meaningful Use value se
    
     sudo su - cypress
     cd /home/cypress/cypress
-    bundle exec rake bundle:download_and_install version=2015-alpha-20160512 RAILS_ENV=production
+    bundle exec rake bundle:download_and_install version=2015-beta-20160623 RAILS_ENV=production
 
 
 ## Software Source Code
@@ -112,7 +112,7 @@ Git is a source control system.  It will be used later to download the Cypress 
 
     sudo apt-get install git-core
 
-4. Installing RVM and Ruby 2.2.3
+4. Installing RVM and Ruby 2.2.5
 -------------------------------------------
 
 RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the Cypress application.
@@ -141,15 +141,15 @@ Next we want to set the autolibs flag in rvm
    
     rvm autolibs enable
 
-Next we want to install Ruby 2.2.3 using RVM
+Next we want to install Ruby 2.2.5 using RVM
 
-    rvm install 2.2.3
+    rvm install 2.2.5
 
 If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
 
-Set ruby version 2.2.3 to be the default version:
+Set ruby version 2.2.5 to be the default version:
 
-    rvm --default 2.2.3
+    rvm --default 2.2.5
 
 Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Cypress source code:
 
@@ -161,8 +161,8 @@ Close the admin console by running:
 
 setup rvm for the admin user:
 
-    rvm use 2.2.3
-    rvm --default 2.2.3
+    rvm use 2.2.5
+    rvm --default 2.2.5
 
 5. Installing MongoDB
 -------------------------------------------
@@ -201,7 +201,7 @@ Type 'exit' to exit the mongo shell
 
     git clone https://github.com/projectcypress/cypress.git
     cd cypress
-    git checkout v3.0.0alpha6 -b 3.0.0
+    git checkout v3.0.0beta1 -b 3.0.0
     bundle install
     exit
 
@@ -213,7 +213,7 @@ Cypress releases measure bundles that contain the measure artifacts that are nee
 In addition to the measure bundle, the value sets need to be loaded into Cypress from the NLM VSAC Service. _You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
 https://uts.nlm.nih.gov/home.html
 
-Once you have an NLM user account, go to https://demo.projectcypress.org/bundles. You will be prompted for your NLM credentials. Manually download the bundle called 'bundle-2015-alpha-20160512.zip'. Note the full path for the following steps:
+Once you have an NLM user account, go to https://demo.projectcypress.org/bundles. You will be prompted for your NLM credentials. Manually download the bundle called 'bundle-2015-alpha-20160623.zip'. Note the full path for the following steps:
 
 **Run the following commands import the measure bundle**
 
@@ -266,7 +266,7 @@ The following set of commands will do those edits for you.  Update the site con
 
     cat << CYPRESS_SITE_END > /etc/apache2/sites-available/cypress
      <VirtualHost *:80>
-       PassengerRuby /usr/local/rvm/wrappers/ruby-2.2.3/ruby
+       PassengerRuby /usr/local/rvm/wrappers/ruby-2.2.5/ruby
        DocumentRoot /home/cypress/cypress/public
        TimeOut 1200
        <Directory /home/cypress/cypress/public>
@@ -292,9 +292,9 @@ Update the apache configuration with the following commands:
     ln -s /etc/apache2/conf-available/cypress /etc/apache2/conf-enabled/cypress.conf
 
     cat << PASSENGER_CONF_END > /etc/apache2/mods-available/cypress.conf
-    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.2.3/gems/passenger-4.0.50/buildout/apache2/mod_passenger.so
-    PassengerRoot /usr/local/rvm/gems/ruby-2.2.3/gems/passenger-4.0.50
-    PassengerDefaultRuby /usr/local/rvm/wrappers/ruby-2.2.3/ruby
+    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.2.5/gems/passenger-4.0.50/buildout/apache2/mod_passenger.so
+    PassengerRoot /usr/local/rvm/gems/ruby-2.2.5/gems/passenger-4.0.50
+    PassengerDefaultRuby /usr/local/rvm/wrappers/ruby-2.2.5/ruby
     PASSENGER_CONF_END
     ln -f -s /etc/apache2/mods-available/cypress.conf /etc/apache2/mods-enabled/cypress.conf
 
