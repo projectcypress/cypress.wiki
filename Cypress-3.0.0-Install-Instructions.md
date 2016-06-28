@@ -27,8 +27,8 @@ Once connected to the VM you need to install the Stage 2 Meaningful Use value se
 
    
     sudo su - cypress
-    cd /home/cypress/cypress
-    bundle exec rake bundle:download_and_install version=2015-beta-20160623 RAILS_ENV=production
+    cd /opt/cypress
+    /opt/ruby_build/builds/opt/cypress/bin/bundle exec rake bundle:download_and_install version=2015-beta-20160623 RAILS_ENV=production
 
 
 ## Software Source Code
