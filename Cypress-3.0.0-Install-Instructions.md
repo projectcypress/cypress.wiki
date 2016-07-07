@@ -205,7 +205,7 @@ Type 'exit' to exit the mongo shell
 
     git clone https://github.com/projectcypress/cypress.git
     cd cypress
-    git checkout v3.0.0beta1 -b 3.0.0
+    git checkout v3.0.0beta2 -b 3.0.0
     bundle install
     exit
 
