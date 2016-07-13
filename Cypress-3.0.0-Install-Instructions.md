@@ -1,4 +1,4 @@
-**NOTICE: Cypress 3.0.0 is under active development. If you discover issues, please submit them to (https://github.com/projectcypress/cypress/issues). It only supports the updated 2015 Measure Bundle (bundle-2015-beta-20160707.zip) and the new 2016 Measure Bundle (bundle-2016-beta-20160623.zip)**
+**NOTICE: Cypress 3.0.0 is under active development. If you discover issues, please submit them to (https://github.com/projectcypress/cypress/issues). It only supports the updated 2015 Measure Bundle (bundle-2015-beta-20160623.zip) and the new 2016 Measure Bundle (bundle-2016-beta-20160623.zip)**
 
 An instance of The Cypress v3 application can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or via Software Source Code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application.  All three installation processes are detailed below.
 
@@ -8,6 +8,7 @@ An AMI is a virtual machine template that can be used to clone an instance of an
 http://projectcypress.org/documents/Cypress_AMI_Instructions.pdf
 
 You will need an NLM VSAC account to download value set definitions and finalize the installation of the AMI.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page
+
 
 ## Virtual Machine
 A virtual machine (VM) is a software implementation of a computer that executes programs like a physical machine.  Cypress provides a 64bit VM image that contains a fully installed instance of the Cypress application.  This VM can be imported into a Virtual Machine infrastructure like VMWare or VirtualBox.  You can download the VM image as an Open Virtualization Format (OVF) file at the following link:
@@ -27,38 +28,42 @@ You will need an NLM VSAC account to download value set definitions and finalize
 
 Once connected to the VM you need to install the Stage 2 Meaningful Use value sets and measures.  This can be done by running the following command once logged in. When running the sudo command you will be prompted for the user password (CypressPwd).  When running the command to download and install the bundle you will be prompted for your NLM username and password.
 
+**Important:** The secret token for this application should be regenerated before using the VM or AWS image for safety. This can be done with the following commands:
 
-Depending on the bundle version you wish to use, you will need to specify `2015-beta-20160707` (for the 2015 measures) `2016-beta-20160623` (for the 2016 measures) for the version flag. Replace BUNDLE_VERSION in the command below with your chose bundle.
+    sudo su - cypress
+    sed -i "s/[a-f0-9]\{32,128\}/$(cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 128 | head -n 1)/" /opt/cypress/config/secrets.yml
+    sed -i "s/[a-f0-9]\{32,128\}/$(cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 128 | head -n 1)/" /opt/cypress-validation-utility/config/secrets.yml
+
+Depending on the bundle version you wish to use, you will need to specify `2015-beta-20160707` (for the 2015 measures) `2016-beta-20160623` (for the 2016 measures) for the version flag. Replace BUNDLE_VERSION in the command below with your chosen bundle.
 
     sudo su - cypress
     cd /opt/cypress
-    /opt/ruby_build/builds/opt/cypress/bin/bundle exec rake bundle:download_and_install version=BUNDLE_VERSION RAILS_ENV=production
+    /opt/ruby_build/builds/opt/cypress/bin/bundle exec rake bundle:download_and_install version=BUNDLE_VERSION RAILS_ENV=production SECRET_KEY_BASE=$secret_key
     cd /opt/cypress-validation-utility
     /opt/ruby_build/builds/opt/cypress-validation-utility/bin/bundle exec rake bundle:download_and_install version=BUNDLE_VERSION RAILS_ENV=production
-
 
 ## Software Source Code
 
 The installation will require the installation of the following components
-  1. Ubuntu (these instructions are for Ubuntu version 14.04 LTS)
+  1. Ubuntu (these instructions are for Ubuntu version 16.04 LTS)
   2. Configure Proxy Settings
-  3. Git
-  4. RVM and Ruby 2.2.3
-  5. MongoDB
-  6. Libxml2
-  7. Nokogiri
-  8. Cypress Source Code
+  3. Installing Git
+  4. MongoDB
+  5. Cypress User
+  6. Rbenv
+  7. Cypress Source Code and Configuration
+  8. Generate a secret token
   9. Measure definitions and value sets
   10. Configure Startup Processes
-  11. Configure Passenger / Apache
+  11. Configure Unicorn and Nginx
 
 1. Installing Ubuntu
 -------------------------------------------
 
-The ISO for ubuntu 14.04 LTS can be downloaded from the following URL:
-http://releases.ubuntu.com/trusty/
+The ISO for ubuntu 16.04 LTS can be downloaded from the following URL:
+http://releases.ubuntu.com/xenial/
 
-These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-14.04.2-server-amd64.iso).
+These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-16.04-server-amd64.iso).
 
 Installing Ubuntu is a fairly straight-forward process, but for more details on installing Ubuntu please visit the following URLs:
 
@@ -66,24 +71,23 @@ Installing Ubuntu is a fairly straight-forward process, but for more details on 
 https://help.ubuntu.com/community/GraphicalInstall
 
 **Installation using the Alternate CD (more configuration options):**
-https://help.ubuntu.com/14.04/installation-guide/index.html
+https://help.ubuntu.com/16.04/installation-guide/index.html
 
 Once Ubuntu has been installed you need to update the software on the computer using Apt.  Apt is a software package management system used by Ubuntu.  Note: the last command in the group below is only necessary if any packages were actually upgraded.
 
     sudo apt-get update
-    sudo apt-get upgrade
-    sudo shutdown -r now
-
+    sudo apt-get -y upgrade
+    sudo reboot
 
 You will likely want to install an SSH server.  This will allow you to connect remotely to the machine.
 
-    sudo apt-get install openssh-server
+    sudo apt-get install -y openssh-server
 
 Once SSH is installed, you can determine the IP address of the machine using the command
 
     ifconfig
 
-In the output of this command, look under the block labelled eth0, you should find an IP address after the label **inet addr:**.
+In the output of this command, look under the block starting with an e, you should find an IP address after the label **inet addr:**.
 
 2. Configure Proxy Settings
 -------------------------------------------
@@ -116,75 +120,27 @@ Set proper permissions on the new file:
 
 Git is a source control system.  It will be used later to download the Cypress source code.
 
-    sudo apt-get install git-core
-
-4. Installing RVM and Ruby 2.2.5
--------------------------------------------
-
-RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the Cypress application.
-
-First we will need to install some dependencies:
-
-    sudo apt-get install build-essential openssl libssl-dev libreadline6 libreadline6-dev curl zlib1g zlib1g-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt-dev autoconf libc6-dev ncurses-dev automake libtool bison subversion pkg-config
-
-Next install RVM.  This will install RVM for all users
-
-	gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3
-    curl -sSL get.rvm.io | sudo bash -l -s stable
-
-Source the RVM environment so we can use it here:
-
-	source /usr/local/rvm/scripts/rvm	
-	
-Log out, and then log back in again so that the settings RVM installs will be loaded in your environment. Once you have logged back in, run the following commands. These will install some more dependencies.
-
-We will install these dependencies using an admin console. The admin console can be opened with the following command:
-
-    sudo -i
+    sudo apt-get install -y git-core
 
 
-Next we want to set the autolibs flag in rvm
-   
-    rvm autolibs enable
-
-Next we want to install Ruby 2.2.5 using RVM
-
-    rvm install 2.2.5
-
-If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
-
-Set ruby version 2.2.5 to be the default version:
-
-    rvm --default 2.2.5
-
-Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Cypress source code:
-
-    gem install bundler -v '1.11.2'
-
-Close the admin console by running:
-
-    exit
-
-setup rvm for the admin user:
-
-    rvm use 2.2.5
-    rvm --default 2.2.5
-
-5. Installing MongoDB
+4. Installing MongoDB
 -------------------------------------------
 
 MongoDB is the database used by Cypress.  To install MongoDB run the commands:
 
-    sudo sh -c "echo 'deb http://repo.mongodb.org/apt/ubuntu trusty/mongodb-org/3.0 multiverse' >> /etc/apt/sources.list"
-    sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 7F0CEB10
+    echo "deb http://repo.mongodb.org/apt/ubuntu trusty/mongodb-org/3.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.0.list
+    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
     sudo apt-get update
     sudo apt-get install -y mongodb-org
+    sudo wget https://raw.githubusercontent.com/projectcypress/cypress-recipe/master/files/default/mongod.service -O /etc/systemd/system/mongod.service
+    sudo systemctl start mongod
+    sudo systemctl enable mongod
 
 To test connection (wait at least 15 seconds to let the db start up), run the command below.  If the command exits with a error about not being able to connect, then reboot, and log back in as the admin user.  Sometimes mongodb fails to create a network socket when it is started immediately after installation.  It should automatically start when the system is rebooted.
 
     mongo
 
-This should output 
+This should output
 **_MongoDB shell version: 3.0.x_**
 
 Note that the version should read 3.0.9 or later.
@@ -193,128 +149,190 @@ Type 'exit' to exit the mongo shell
 
     exit
 
-
-6. Cypress Source Code
+5. Create Cypress User
 -------------------------------------------
 
-**add cypress user (only if you did not create the VM with a Cypress user, i.e., when using EC2)**
+Add the cypress user (only if you did not create the VM with a Cypress user, i.e., when using EC2)
 
     sudo adduser cypress
-    sudo usermod -G sudo,rvm cypress
+    sudo usermod -G sudo cypress
     sudo su - cypress
+
+**All commands below this line should be run as the cypress user.**
+
+6. Installing Rbenv
+-------------------------------------------
+
+Rbenv is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the Cypress application.
+
+First we will need to install some dependencies:
+
+    sudo apt-get install -y build-essential libssl-dev libreadline-dev zlib1g-dev
+
+Next we need to install rbenv and ruby-version
+
+    git clone https://github.com/rbenv/rbenv.git ~/.rbenv
+    git clone https://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
+    echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
+    echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+    exec $SHELL -l
+
+7. Fetching and configuring Cypress Source Code
+-----------------------------------------------
+
+**Install the additional dependencies for the application**
+
+    sudo apt-get -y install nodejs
 
 **Getting the Cypress code**
 
     git clone https://github.com/projectcypress/cypress.git
     cd cypress
     git checkout v3.0.0beta2 -b 3.0.0
-    bundle install
-    exit
 
-7. Import the measure bundle
+**Installing the version of ruby required for your cypress version**
+
+    rbenv install
+
+**Installing the bundler gem in order to install the cypress dependencies**
+
+    gem install bundler -v '1.12.5'
+
+**Installing the cypress dependencies**
+
+    bundle install
+
+8. Generate a Secret Token
 -------------------------------------------
 
-Cypress releases measure bundles that contain the measure artifacts that are needed to begin the certification process:  
+This secret token is used by the cypress application throughout. This generates a secret token and keeps it held in your environment for the rest of the setup.
+
+    secret_key=`cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 128 | head -n 1`
+
+9. Import the measure bundle
+-------------------------------------------
+
+Cypress releases measure bundles that contain the measure artifacts that are needed to begin the certification process:
 
 In addition to the measure bundle, the value sets need to be loaded into Cypress from the NLM VSAC Service. _You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
 https://uts.nlm.nih.gov/home.html
 
-Once you have an NLM user account, go to https://demo.projectcypress.org/bundles. You will be prompted for your NLM credentials. Manually download the bundle called 'bundle-2015-alpha-20160707.zip'. Note the full path for the following steps:
+Once you have an NLM user account, go to https://demo.projectcypress.org/bundles. You will be prompted for your NLM credentials. Manually download the bundle called 'bundle-2015-alpha-20160623.zip'. Note the full path for the following steps:
+
+At this point, you should still have a shell open as the cypress user.
+
+Depending on the bundle version you wish to use, you will need to specify `2015-beta-20160707` (for the 2015 measures) `2016-beta-20160623` (for the 2016 measures) for the version flag. Replace BUNDLE_VERSION in the command below with your chose bundle.
 
 **Run the following commands import the measure bundle**
 
-    sudo su - cypress
     cd /home/cypress/cypress
-    bundle update health-data-standards
-    bundle exec rake bundle:import['/path/to/bundle',true,true,'*',true,false] RAILS_ENV=production
+    bundle exec rake bundle:download_and_install version=BUNDLE_VERSION RAILS_ENV=production
 
-Replace '/path/to/bundle' with the path of your downloaded bundle, keeping the quotation marks.
- 
-10. Configure Startup Processes
+
+10. Configure Startup Process
 -------------------------------------------
 
 Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the cypress user.
 
-This line sets up a Devise "secret key" that's used to generate cookies. It's needed in a couple of places in the app: the delayed job worker (so the worker will run) and the Cypress user's .bashrc file (so that user can run Rake tasks, and so the environment variable gets into the application).
+This line sets up a "secret key" that's used to generate cookies. It's needed in a couple of places in the app: the delayed job worker (so the worker will run) and the Cypress user's .bashrc file (so that user can run Rake tasks, and so the environment variable gets into the application).
 
-    devise_key=`cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 64 | head -n 1`
+    secret_key=`cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 64 | head -n 1`
 
-    cd ~
-    echo -e 'export DEVISE_SECRET_KEY=${devise_key}\n' >> ~/.bashrc
-    echo -e '#!/bin/bash\ncd /home/cypress/cypress\n. /usr/local/rvm/scripts/rvm\nmkdir -p ./tmp/delayed_pids\nRAILS_ENV=production DEVISE_SECRET_KEY=${devise_key} ./bin/delayed_job start -n 3\n' > start_delayed_job.sh
-    chmod +x start_delayed_job.sh
-    
-    echo -e 'start on started mongod\nstop on stopping mongod\n\nscript\nexec sudo -u cypress /home/cypress/start_delayed_job.sh >> /tmp/delayed_worker.log 2>&1\nend script\n' > /tmp/delayed_worker.conf
-    sudo mv /tmp/delayed_worker.conf /etc/init/delayed_worker.conf
-    sudo start delayed_worker
-    exit
+    cat << DELAYED_WORKER_END | sudo dd of=/etc/systemd/system/cypress_delayed_worker.service
+      [Unit]
+      Description=delayed_worker
+      After=mongod.service
+      Requires=mongod.service
 
-11. Configure Passenger / Apache
+      [Service]
+      Type=forking
+      User=cypress
+      Environment="SECRET_KEY_BASE=${secret_key}" "RAILS_ENV=production"
+      WorkingDirectory=/home/cypress/cypress
+      ExecStart=/home/cypress/.rbenv/shims/ruby /home/cypress/cypress/bin/delayed_job start -n 2 --pid-dir=./tmp/delayed_pids
+      ExecStop=/home/cypress/.rbenv/shims/ruby /home/cypress/cypress/bin/delayed_job stop -n 2 --pid-dir=./tmp/delayed_pids
+      TimeoutSec=120
+
+      [Install]
+      WantedBy=multi-user.target
+    DELAYED_WORKER_END
+
+You will then need to start and enable the service:
+
+    sudo systemctl enable cypress_delayed_worker
+    sudo systemctl start cypress_delayed_worker
+
+11. Configure Unicorn / Nginx
 -------------------------------------------
 
-Install apache and passenger with the following commands:
+The following commands will setup unicorn for you.
 
-    sudo -i
-    apt-get install apache2=2.4.*
-    gem install passenger
+    cat << CYPRESS_SITE_END | sudo dd of=/etc/systemd/system/cypress.service
+      [Unit]
+      Description=cypress
 
-These should be the dependencies required for passenger:
+      [Service]
+      Environment="AUTO_APPROVE=true" "IGNORE_ROLES=true" "SECRET_KEY_BASE=${secret_key}" "ENABLE_DEBUG_FEATURES=true" "DEFAULT_ROLE=" "RAILS_ENV=production" "BUNDLE_GEMFILE=/home/cypress/cypress/Gemfile"
+      ExecStart=/home/cypress/.rbenv/shims/ruby /home/cypress/.rbenv/shims/bundle exec /home/cypress/.rbenv/shims/ruby /home/cypress/.rbenv/shims/unicorn --port 8000 config.ru
+      ExecReload=/bin/kill -HUP $MAINPID
+      KillSignal=TERM
+      User=cypress
+      WorkingDirectory=/home/cypress/cypress
+      Restart=on-failure
 
-    apt-get install libcurl4-openssl-dev apache2-prefork-dev libapr1-dev libaprutil1-dev
+      [Install]
+      WantedBy=multi-user.target
+    CYPRESS_SITE_END
 
-Install the apache passenger module.  If you need other dependencies, the installer will tell you:
+Install nginx with the following commands:
 
-    passenger-install-apache2-module
+    sudo apt-get install -y nginx
 
-The end of the passenger apache module install will tell you to edit two files.
+You will then need to enable and start the service:
 
-The following set of commands will do those edits for you.  Update the site configuration with:
+    sudo systemctl enable cypress
+    sudo systemctl start cypress
 
-    cat << CYPRESS_SITE_END > /etc/apache2/sites-available/cypress
-     <VirtualHost *:80>
-       PassengerRuby /usr/local/rvm/wrappers/ruby-2.2.5/ruby
-       DocumentRoot /home/cypress/cypress/public
-       TimeOut 1200
-       <Directory /home/cypress/cypress/public>
-          AllowOverride all
-          Options -MultiViews
-          # comment out the next line if you're on Apache < 2.4
-          Require all granted
-       </Directory>
-    </VirtualHost>
+The following set of commands will setup nginx for you.  Update the site configuration with:
+
+    cat << CYPRESS_SITE_END | sudo dd of=/etc/nginx/sites-available/cypress
+      upstream primary {
+        server localhost:8000;
+      }
+
+      server {
+        listen 80;
+        server_name _;
+
+        root /home/cypress/cypress/public;
+
+        try_files $uri/index.html $uri @app;
+
+        location @app {
+          proxy_pass http://primary;
+          proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+          proxy_set_header Host \$http_host;
+          proxy_redirect off;
+        }
+
+        error_page 500 502 503 504 /500.html;
+        client_max_body_size 4G;
+        keepalive_timeout 10;
+      }
     CYPRESS_SITE_END
 
 Make the default apache site be the cypress provided content:
 
-    rm /etc/apache2/sites-enabled/000-default*
-    ln -s ../sites-available/cypress /etc/apache2/sites-enabled/000-default.conf
-
-Update the apache configuration with the following commands:
-
-    cat << CYPRESS_MOD_END > /etc/apache2/conf-available/cypress
-    SetEnv SECRET_KEY_BASE `cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 64 | head -n 1`
-    CYPRESS_MOD_END
-    SetEnv 
-    ln -s /etc/apache2/conf-available/cypress /etc/apache2/conf-enabled/cypress.conf
-
-    cat << PASSENGER_CONF_END > /etc/apache2/mods-available/cypress.conf
-    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.2.5/gems/passenger-4.0.50/buildout/apache2/mod_passenger.so
-    PassengerRoot /usr/local/rvm/gems/ruby-2.2.5/gems/passenger-4.0.50
-    PassengerDefaultRuby /usr/local/rvm/wrappers/ruby-2.2.5/ruby
-    PASSENGER_CONF_END
-    ln -f -s /etc/apache2/mods-available/cypress.conf /etc/apache2/mods-enabled/cypress.conf
+    sudo rm /etc/nginx/sites-enabled/default
+    sudo ln -s /etc/nginx/sites-available/cypress /etc/nginx/sites-enabled/default
 
 Restart apache:
 
-    service apache2 restart
-
-Exit the root shell:
-
-    exit
+    sudo systemctl restart nginx
 
 To open the Cypress web app you'll need the server IP address from step 1.  The server IP address was found
 from the ifconfig command.  Open a web browser and enter
 
     http://<server_ip_address>/
 
-This should open the Cypress web application.  Click on the "Create New User" link to add a new user and to get started with Cypress
+This should open the Cypress web application.  Click on the "Create New User" link to add a new user and to get started with Cypress.
