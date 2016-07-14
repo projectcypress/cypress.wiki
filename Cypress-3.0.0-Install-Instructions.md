@@ -273,7 +273,7 @@ The following commands will setup unicorn for you.
 
       [Service]
       Environment="AUTO_APPROVE=true" "IGNORE_ROLES=true" "SECRET_KEY_BASE=${secret_key}" "ENABLE_DEBUG_FEATURES=true" "DEFAULT_ROLE=" "RAILS_ENV=production" "BUNDLE_GEMFILE=/home/cypress/cypress/Gemfile"
-      ExecStart=/home/cypress/.rbenv/shims/ruby /home/cypress/.rbenv/shims/bundle exec /home/cypress/.rbenv/shims/ruby /home/cypress/.rbenv/shims/unicorn --port 8000 config.ru
+      ExecStart=/home/cypress/.rbenv/shims/bundle exec /home/cypress/.rbenv/shims/unicorn --port 8000 config.ru
       ExecReload=/bin/kill -HUP $MAINPID
       KillSignal=TERM
       User=cypress
