@@ -46,6 +46,10 @@ If you also plan on using the Cypress Validation Utility, you will need to insta
     cd /opt/cypress-validation-utility
     /opt/ruby_build/builds/opt/cypress-validation-utility/bin/bundle exec rake bundle:download_and_install version=BUNDLE_VERSION RAILS_ENV=production
 
+## Automated Source Code Install
+
+If you wish to install cypress in an automated manner and do not wish to use the virtual machine image, then a chef recipe is also provided. The chef recipe performs all of the software source code steps below in an automated manner. The recipe installation instructions be found [here](https://github.com/projectcypress/cypress-recipe#installation-options).
+
 ## Software Source Code
 
 The installation will require the installation of the following components
