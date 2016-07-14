@@ -38,7 +38,7 @@ Depending on the bundle version you wish to use, you will need to specify `2015-
 
     sudo su - cypress
     cd /opt/cypress
-    /opt/ruby_build/builds/opt/cypress/bin/bundle exec rake bundle:download_and_install version=BUNDLE_VERSION RAILS_ENV=production SECRET_KEY_BASE=$secret_key
+    /opt/ruby_build/builds/opt/cypress/bin/bundle exec rake bundle:download_and_install version=BUNDLE_VERSION RAILS_ENV=production
 
 
 If you also plan on using the Cypress Validation Utility, you will need to install the bundle for this as well. ** Skip this step if you are installing the 2016 measure bundle for the 2017 reporting year bundle. Cypress v3.0.0beta2 Validation Utility does not support the 2016 measure bundle. The final release will support both 2015 and 2016**
@@ -230,7 +230,7 @@ Depending on the bundle version you wish to use, you will need to specify `2015-
 **Run the following commands import the measure bundle**
 
     cd /home/cypress/cypress
-    bundle exec rake bundle:download_and_install version=BUNDLE_VERSION RAILS_ENV=production
+    bundle exec rake bundle:download_and_install version=BUNDLE_VERSION RAILS_ENV=production  SECRET_KEY_BASE=$secret_key
 
 
 10. Configure Startup Process
