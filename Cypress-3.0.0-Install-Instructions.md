@@ -209,7 +209,7 @@ Next we need to install rbenv and ruby-version
 8. Generate a Secret Token
 -------------------------------------------
 
-This secret token is used by the cypress application throughout. This generates a secret token and keeps it held in your environment for the rest of the setup.
+This secret token is used by the cypress application throughout. This line sets up a "secret key" that's used to generate cookies. It's needed in multiple places in the app.
 
     secret_key=`cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 128 | head -n 1`
 
@@ -237,10 +237,6 @@ Depending on the bundle version you wish to use, you will need to specify `2015-
 -------------------------------------------
 
 Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the cypress user.
-
-This line sets up a "secret key" that's used to generate cookies. It's needed in a couple of places in the app: the delayed job worker (so the worker will run) and the Cypress user's .bashrc file (so that user can run Rake tasks, and so the environment variable gets into the application).
-
-    secret_key=`cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 64 | head -n 1`
 
     cat << DELAYED_WORKER_END | sudo dd of=/etc/systemd/system/cypress_delayed_worker.service
       [Unit]
