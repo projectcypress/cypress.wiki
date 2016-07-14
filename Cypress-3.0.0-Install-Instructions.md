@@ -321,12 +321,12 @@ The following set of commands will setup nginx for you.  Update the site config
       }
     CYPRESS_SITE_END
 
-Make the default apache site be the cypress provided content:
+Make the default nginx site be the cypress provided content:
 
     sudo rm /etc/nginx/sites-enabled/default
     sudo ln -s /etc/nginx/sites-available/cypress /etc/nginx/sites-enabled/default
 
-Restart apache:
+Restart nginx:
 
     sudo systemctl restart nginx
 
