@@ -1,4 +1,4 @@
-Once you have started the Cypress VM instance you'll need to SSH into the machine image.  You can connect to the VM image using the following username and password:
+Once you have installed the Cypress application, you will need to SSH into the server. You can connect to the server using the following username and password:
 
      Username: ubuntu
      Password: CypressPwd
