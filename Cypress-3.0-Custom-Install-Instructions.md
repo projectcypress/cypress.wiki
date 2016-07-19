@@ -286,3 +286,5 @@ from the ifconfig command.  Open a web browser and enter
     http://<server_ip_address>/
 
 This should open the Cypress web application.  Click on the "Create New User" link to add a new user and to get started with Cypress.
+
+Once you have completed the install, proceed to [initial setup](https://github.com/projectcypress/cypress/wiki/Cypress-3.0-Initial-Setup).
