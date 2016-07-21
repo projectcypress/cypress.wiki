@@ -11,7 +11,7 @@ Bundles are now installed through the Cypress web interface:
 
 2. Navigate to the IP address/URL of your Cypress install. This will vary based on your installation method.
 3. Sign into the Cypress web application.
-4. In the navigation bar at the top of the page, click the "Admin" button. If you don't see this button, you do not have sufficient privileges to install bundles.
+4. In the navigation bar at the top of the page, click the "Admin" button. If you don't see this button, you do not have sufficient privileges to install bundles. Skip to the section below to upgrade your account privileges, then resume the bundle install process.
 5. Select the "Bundles" tab and then the "Import Bundle" button.
 6. In the file selector, select the bundle downloaded in Step 1, then click the "Import Bundle" button.
 7. Cypress will download the bundle in the background. When it is done will be able to begin testing in Cypress.
