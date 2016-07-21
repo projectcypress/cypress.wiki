@@ -28,7 +28,9 @@ In order to grant a user account admin access, you will need access to the under
      Password: CypressPwd
 
 2. Navigate to the cypress application directory and grand the permissions using the follow command. Replace EMAIL with the email address of the Cypress user account.
+
     sudo su - cypress
     cd /opt/cypress
-    /opt/ruby_build/builds/opt/cypress/bin/bundle exec rake cypress:add_admin[EMAIL]
+    /opt/ruby_build/builds/opt/cypress/bin/bundle exec rake cypress:add_admin[EMAIL] RAILS_ENV=production
+
 3. Confirm the user can now view the "Admin" button in the navigation bar at the top of the page.
