@@ -1,3 +1,5 @@
+# Cypress Bundle Install
+
 You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the 'Sign Up' link in the upper right of the page.
 
 Bundles are now installed through the Cypress web interface:
@@ -15,3 +17,18 @@ Bundles are now installed through the Cypress web interface:
 7. Cypress will download the bundle in the background. When it is done will be able to begin testing in Cypress.
 
 These steps can be repeated for multiple bundles.
+
+## Don't see the admin button?
+
+In order to grant a user account admin access, you will need access to the underlying server.
+
+1. Once you have installed the Cypress application, you will need to SSH into the server. You can connect to the server using the following username and password:
+
+     Username: ubuntu
+     Password: CypressPwd
+
+2. Navigate to the cypress application directory and grand the permissions using the follow command. Replace EMAIL with the email address of the Cypress user account.
+    sudo su - cypress
+    cd /opt/cypress
+    /opt/ruby_build/builds/opt/cypress/bin/bundle exec rake cypress:add_admin[EMAIL]
+3. Confirm the user can now view the "Admin" button in the navigation bar at the top of the page.
