@@ -1,4 +1,4 @@
-**NOTICE: Cypress 3.0.0 is under active development. If you discover issues, please submit them to (https://github.com/projectcypress/cypress/issues). It only supports the updated 2015 Measure Bundle (bundle-2015-beta-20160707.zip) and the new 2016 Measure Bundle (bundle-2016-rc1-20160720.zip)**
+**NOTICE: Cypress 3.0.0 is under active development. If you discover issues, please submit them to (https://github.com/projectcypress/cypress/issues). It only supports the updated 2015 Measure Bundle and the new 2016 Measure Bundle**
 
 An instance of The Cypress v3 application can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), Chef, or a custom install from source code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application, and are recommended for most users. Detailed instructions for all four methods are listed below:
 
