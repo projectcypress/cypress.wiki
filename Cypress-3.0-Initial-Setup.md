@@ -6,8 +6,8 @@ Bundles are now installed through the Cypress web interface:
 
 1. Download your bundle of choice. You will be prompted for your NLM VSAC credentials before the download begins:
 
-* 2015 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/bundle-2015-rc1-20160722.zip
-* 2016 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/bundle-2016-rc2-20160722.zip
+* 2015 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/bundle-2015.zip
+* 2016 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/bundle-2016.zip
 
 2. Navigate to the IP address/URL of your Cypress install. This will vary based on your installation method.
 3. Sign into the Cypress web application.
