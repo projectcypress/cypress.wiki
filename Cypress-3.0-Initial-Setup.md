@@ -18,7 +18,9 @@ Bundles are now installed through the Cypress web interface:
 
 These steps can be repeated for multiple bundles.
 
-## Don't see the admin button?
+##Optional Steps
+
+### Don't see the admin button?
 
 In order to grant a user account admin access, you will need access to the underlying server.
 
@@ -35,3 +37,8 @@ In order to grant a user account admin access, you will need access to the under
     /opt/ruby_build/builds/opt/cypress/bin/bundle exec rake cypress:add_admin[EMAIL] RAILS_ENV=production
 ```
 3. Confirm the user can now view the "Admin" button in the navigation bar at the top of the page.
+
+### Need TLS/SSL?
+
+If you are deploying Cypress to a publicly available server, it is recommended you use TLS/SSL encryption to protect user data. The Cypress VMs and AMIs use NGINx to proxy requests to the Cypress tool and CVU (if installed). Instructions on how to enable SSL can be found at <https://www.digicert.com/ssl-certificate-installation-nginx.htm>.
+
