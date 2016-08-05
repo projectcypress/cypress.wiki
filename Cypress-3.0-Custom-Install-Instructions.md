@@ -1,3 +1,5 @@
+**_The Cypress team recommends using a VM or AMI unless you have a specific need or reason for a custom install._**
+
 The installation will require the installation of the following components
   1. Ubuntu (these instructions are for Ubuntu version 16.04 LTS)
   2. Configure Proxy Settings
