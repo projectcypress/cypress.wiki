@@ -6,8 +6,8 @@ Bundles are now installed through the Cypress web interface:
 
 1. Download your bundle of choice. You will be prompted for your NLM VSAC credentials before the download begins:
 
-* 2015 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/bundle-2015.zip
-* 2016 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/bundle-2016.zip
+  * 2015 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/bundle-2015.zip
+  * 2016 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/bundle-2016.zip
 
 2. Navigate to the IP address/URL of your Cypress install. This will vary based on your installation method.
 3. Sign into the Cypress web application.
@@ -29,13 +29,19 @@ In order to grant a user account admin access, you will need access to the under
      Username: ubuntu
      Password: CypressPwd
 
-2. Navigate to the cypress application directory and grand the permissions using the follow command. Replace EMAIL with the email address of the Cypress user account.
+2. Navigate to the cypress application directory and grant the permissions using the follow command. Replace EMAIL with the email address of the Cypress user account.
+  ```
+  sudo su - cypress
+  cd /opt/cypress
+  /opt/ruby_build/builds/opt/cypress/bin/bundle exec rake cypress:add_admin[EMAIL] RAILS_ENV=production
+  ```
 
-```
-    sudo su - cypress
-    cd /opt/cypress
-    /opt/ruby_build/builds/opt/cypress/bin/bundle exec rake cypress:add_admin[EMAIL] RAILS_ENV=production
-```
+  **NOTE:** If you followed the custom install instructions then the commands must instead be as follows (where your secret key is still loaded into the `$secret_key` environment variable):
+
+  ```
+  cd /home/cypress/cypress
+  bundle exec rake cypress:add_admin[EMAIL] RAILS_ENV=production SECRET_KEY_BASE=$secret_key
+  ```
 3. Confirm the user can now view the "Admin" button in the navigation bar at the top of the page.
 
 ### Need TLS/SSL?
