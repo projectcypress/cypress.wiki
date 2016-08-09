@@ -9,9 +9,8 @@ The installation will require the installation of the following components
   6. Rbenv
   7. Cypress Source Code and Configuration
   8. Generate a secret token
-  9. Measure definitions and value sets
-  10. Configure Startup Processes
-  11. Configure Unicorn and Nginx
+  9. Configure Startup Processes
+  10. Configure Unicorn and Nginx
 
 1. Installing Ubuntu
 -------------------------------------------
@@ -165,27 +164,7 @@ This secret token is used by the cypress application throughout. This line sets 
 
     secret_key=`cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 128 | head -n 1`
 
-9. Import the measure bundle
--------------------------------------------
-
-Cypress releases measure bundles that contain the measure artifacts that are needed to begin the certification process:
-
-In addition to the measure bundle, the value sets need to be loaded into Cypress from the NLM VSAC Service. _You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
-https://uts.nlm.nih.gov/home.html
-
-Once you have an NLM user account, go to https://demo.projectcypress.org/bundles. You will be prompted for your NLM credentials. Manually download the bundle called 'bundle-2015-alpha-20160623.zip'. Note the full path for the following steps:
-
-At this point, you should still have a shell open as the cypress user.
-
-Depending on the bundle version you wish to use, you will need to specify `2015-beta-20160707` (for the 2015 measures) `2016-beta-20160623` (for the 2016 measures) for the version flag. Replace BUNDLE_VERSION in the command below with your chose bundle.
-
-**Run the following commands import the measure bundle**
-
-    cd /home/cypress/cypress
-    bundle exec rake bundle:download_and_install version=BUNDLE_VERSION RAILS_ENV=production SECRET_KEY_BASE=$secret_key
-
-
-10. Configure Startup Process
+9. Configure Startup Process
 -------------------------------------------
 
 Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the cypress user.
@@ -214,7 +193,7 @@ You will then need to start and enable the service:
     sudo systemctl enable cypress_delayed_worker
     sudo systemctl start cypress_delayed_worker
 
-11. Configure Unicorn / Nginx
+10. Configure Unicorn / Nginx
 -------------------------------------------
 
 The following commands will setup unicorn for you.
