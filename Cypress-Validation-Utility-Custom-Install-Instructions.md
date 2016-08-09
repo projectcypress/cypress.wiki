@@ -2,7 +2,10 @@
 
 The installation will require the installation of the following components
   1. Setup and configure Ubuntu + Prerequisites
-  2. Configure Proxy Settings
+  2. Fetching and configuring Cypress Source Code
+  3. Generate a Secret Token
+  4. Import the measure bundle
+  5. Configure Unicorn / Nginx
 
 1. Setup and configure Ubuntu + Prerequisites
 ---------------------------------------------
