@@ -226,7 +226,7 @@ The following commands will setup unicorn for you.
       [Service]
       Environment="AUTO_APPROVE=true" "IGNORE_ROLES=true" "SECRET_KEY_BASE=${secret_key}" "ENABLE_DEBUG_FEATURES=true" "DEFAULT_ROLE=" "RAILS_ENV=production" "BUNDLE_GEMFILE=/home/cypress/cypress/Gemfile"
       ExecStart=/home/cypress/.rbenv/shims/bundle exec /home/cypress/.rbenv/shims/unicorn --port 8000 config.ru
-      ExecReload=/bin/kill -HUP $MAINPID
+      ExecReload=/bin/kill -HUP \$MAINPID
       KillSignal=TERM
       User=cypress
       WorkingDirectory=/home/cypress/cypress
@@ -258,7 +258,7 @@ The following set of commands will setup nginx for you.  Update the site config
 
         root /home/cypress/cypress/public;
 
-        try_files $uri/index.html $uri @app;
+        try_files \$uri/index.html \$uri @app;
 
         location @app {
           proxy_pass http://primary;
