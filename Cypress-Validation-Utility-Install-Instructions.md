@@ -1,4 +1,4 @@
-An instance of The Cypress Validation Utility application can be started using either a Amazon Machine Image (AMI), a virtual machine (VM), or a custom install from source code.  The VM method will allow you to easily start up an instance of the Cypress Validation Utility application, and is recommended for most users. Detailed instructions for all three methods are listed below:
+An instance of The Cypress Validation Utility application can be started using either a Amazon Machine Image (AMI), a virtual machine (VM), or a custom install from source code.  The VM method will allow you to easily start up an instance of the Cypress Validation Utility application, and is recommended for most users. Detailed instructions for all four methods are listed below:
 
 * [VM](https://github.com/projectcypress/cypress/wiki/Cypress-Validation-Utility-VM-Install-Instructions)
 * [AMI](https://github.com/projectcypress/cypress/wiki/Cypress-Validation-Utility-AMI-Install-Instructions)
