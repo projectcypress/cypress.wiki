@@ -7,4 +7,4 @@ Depending on the bundle version you wish to use, you will need to specify `2015-
 **Run the following commands import the measure bundle**
 
     cd /opt/cypress-validation-utility
-    /opt/ruby_build/builds/opt/cypress-validation-utility/bin/bundle exec bundle:download_and_install version=BUNDLE_VERSION RAILS_ENV=production
+    /opt/ruby_build/builds/opt/cypress-validation-utility/bin/bundle exec rake bundle:download_and_install version=BUNDLE_VERSION RAILS_ENV=production
