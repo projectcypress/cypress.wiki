@@ -23,7 +23,7 @@ Once you have started the Cypress VM instance you'll need to SSH into the machin
 
 You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the 'Sign Up' link in the upper right of the page.
 
-Once connected to the VM you need to install the Stage 2 Meaningful Use value sets and measures.  You will need to manually download the 2014 measure bundle manually from https://cypressdemo.healthit.gov/measure_bundles/bundle-2.6.0.zip. You will be prompted for your NLM username and password before the download begins. Make note of the location of the bundle-2.6.0.zip file on your server, you will replace '/path/to/bundle-2.6.0.zip' with that path in the instructions below. When running the sudo command you will be prompted for the user password (CypressPwd). 
+Once connected to the VM you need to install the Stage 2 Meaningful Use value sets and measures.  You will need to manually download the 2014 measure bundle from https://cypressdemo.healthit.gov/measure_bundles/bundle-2.6.0.zip. You will be prompted for your NLM username and password before the download begins. Make note of the location of the bundle-2.6.0.zip file on your server, you will replace '/path/to/bundle-2.6.0.zip' with that path in the instructions below. When running the sudo command you will be prompted for the user password (CypressPwd). 
    
     sudo su - cypress
     cd /home/cypress/cypress
@@ -97,7 +97,7 @@ Import the measure bundle
 
 Cypress releases measure bundles that contain the measure artifacts that are needed to begin the certification process:  
 
-You will need to manually download the 2014 measure bundle manually from https://cypressdemo.healthit.gov/measure_bundles/bundle-2.6.0.zip. You will be prompted for your NLM username and password before the download begins. Make note of the location of the bundle-2.6.0.zip file on your server, you will replace '/path/to/bundle-2.6.0.zip' with that path in the instructions below. When running the sudo command you will be prompted for the user password (CypressPwd). 
+You will need to manually download the 2014 measure bundle from https://cypressdemo.healthit.gov/measure_bundles/bundle-2.6.0.zip. You will be prompted for your NLM username and password before the download begins. Make note of the location of the bundle-2.6.0.zip file on your server, you will replace '/path/to/bundle-2.6.0.zip' with that path in the instructions below. When running the sudo command you will be prompted for the user password (CypressPwd). 
    
     sudo su - cypress
     cd /home/cypress/cypress
