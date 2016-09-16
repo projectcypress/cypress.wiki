@@ -1,7 +1,7 @@
 ### Links
 
 * [Cypress Homepage](http://healthit.gov/cypress)
-* [Cypress JIRA](http://jira.oncprojectracking.org/browse/CYPRESS)
+* [Cypress JIRA](https://oncprojectracking.healthit.gov/support/browse/CYPRESS)
 * [Cypress Talk List](https://groups.google.com/forum/#!forum/project-cypress-talk)
 
 ### Install Instructions
