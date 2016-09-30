@@ -6,6 +6,6 @@ Follow the [Cypress V3.0.0 Install Instructions](https://github.com/projectcypre
 
 Connect to your machine running cypress and run the following command:
 
-    curl https://raw.githubusercontent.com/projectcypress/cypress/master/contrib/upgrade_cypress_300_to_latest.sh | sudo bash
+    curl https://raw.githubusercontent.com/projectcypress/cypress/master/contrib/upgrade_cypress_30.sh | sudo bash
 
 **Note:** If the command seems hung, double check that it is not just waiting for your password. If you see `[sudo] password for username:` then type your password and hit enter and it will begin executing the updater.
