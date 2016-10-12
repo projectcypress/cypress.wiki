@@ -143,7 +143,7 @@ Next we need to install rbenv and ruby-version
 
     git clone https://github.com/projectcypress/cypress.git
     cd cypress
-    git checkout v3.0.1 -b 3.0.1
+    git checkout v3.0.2 -b 3.0.2
 
 **Installing the version of ruby required for your cypress version**
 
