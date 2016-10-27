@@ -1,7 +1,7 @@
 An instance of The Cypress v3 application can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), Chef, or a custom install from source code.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application, and are recommended for most users. Detailed instructions for all four methods are listed below:
 
 * [VM](https://github.com/projectcypress/cypress/wiki/Cypress-3.0-VM-Install-Instructions)
-* [AMI](https://github.com/projectcypress/cypress/wiki/Cypress-3.0.0-AMI-Install-Instructions)
+* [AMI](https://github.com/projectcypress/cypress/wiki/Cypress-3.0-AMI-Install-Instructions)
 * [Chef](https://github.com/projectcypress/cypress-recipe#installation-options)
 * [Custom](https://github.com/projectcypress/cypress/wiki/Cypress-3.0-Custom-Install-Instructions)
 
