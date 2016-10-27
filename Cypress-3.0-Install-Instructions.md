@@ -9,4 +9,4 @@ You will need an NLM VSAC account to download value set definitions and finalize
 
 Once you have installed the Cypress application, you will need to [install the bundle and setup your application](https://github.com/projectcypress/cypress/wiki/Cypress-3.0.x-Upgrade-Instructions).
 
-Users who wish to upgrade an existing Cypress v3.0 VM 3.0.3 should follow the [upgrade instructions](https://github.com/projectcypress/cypress/wiki/Cypress-3.0.0-or-Cypress-3.0.1-to-3.0.2-Upgrade-Instructions)
+Users who wish to upgrade an existing Cypress v3.0 VM 3.0.3 should follow the [upgrade instructions](https://github.com/projectcypress/cypress/wiki/Cypress-3.0.x-Upgrade-Instructions)
