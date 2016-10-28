@@ -1,6 +1,6 @@
 ## Install Clean Version of Cypress v3.0.3
 
-Follow the [Cypress V3.0.0 Install Instructions](https://github.com/projectcypress/cypress/wiki/Cypress-3.0-Install-Instructions) if you do not already have a running version of Cypress v3.0.0.
+Follow the [Cypress V3.0.0 Install Instructions](https://github.com/projectcypress/cypress/wiki/Cypress-3.0-Install-Instructions) if you do not already have a running version of Cypress v3.
 
 ## Upgrade Existing Version of Cypress V3.0.x to V3.0.3
 
