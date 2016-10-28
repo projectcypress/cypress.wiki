@@ -8,4 +8,6 @@ Connect to your machine running cypress and run the following command:
 
     curl https://raw.githubusercontent.com/projectcypress/cypress/master/contrib/upgrade_cypress_30.sh | sudo bash
 
-**Note:** If the command seems hung, double check that it is not just waiting for your password. If you see `[sudo] password for username:` then type your password and hit enter and it will begin executing the updater.
+### Upgrade Caveats
+* If the command seems hung, double check that it is not just waiting for your password. If you see `[sudo] password for username:` then type your password and hit enter and it will begin executing the updater.
+* If you see the message `WARNING: Unable to merge cypress config cleanly, you will need to manually reset your settings in /opt/cypress/config/cypress.yml manually or through the admin control panel.`, please do not ignore it. This means the upgrade script had to reset the settings saved in cypress.yml due to a conflict between your settings and the settings file that is provided with cypress. In this case please take a look at the file located at the path provided and make sure the settings are correct for your environment.
