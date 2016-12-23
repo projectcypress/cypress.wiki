@@ -2,7 +2,7 @@
 
 The installation will require the installation of the following components
   1. Setup and configure Ubuntu + Prerequisites
-  2. Fetching and configuring Cypress Source Code
+  2. Fetching and configuring Cypress Validation Utility Source Code
   3. Generate a Secret Token
   4. Import the measure bundle
   5. Configure Unicorn / Nginx
@@ -12,8 +12,8 @@ The installation will require the installation of the following components
 
 The first install steps are identical to the steps for installing regular Cypress. Please follow steps 1 - 6 in the [Cypress 3.0 Custom Install Instructions](https://github.com/projectcypress/cypress/wiki/Cypress-3.0-Custom-Install-Instructions#1-installing-ubuntu) and then return to these instructions.
 
-2. Fetching and configuring Cypress Source Code
------------------------------------------------
+2. Fetching and configuring Cypress Validation Utility Source Code
+------------------------------------------------------------------
 
 **Install the additional dependencies for the application**
 
