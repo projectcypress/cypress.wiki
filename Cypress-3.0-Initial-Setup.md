@@ -184,6 +184,8 @@ If you are deploying Cypress to a publicly available server, it is recommended y
 
         server_name yourdomain.com;
 
+        error_page 497  https://$host:$server_port$request_uri; # Required so uploads to CVU do not try to load the non-https version of the results page
+
         root /opt/cypress-validation-utility/public; # This should be /home/cypress/cypress-validation-utility/public if you installed via the custom install instructions.
 
         try_files $uri/index.html $uri @app;
