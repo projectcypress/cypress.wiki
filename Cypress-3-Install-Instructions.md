@@ -7,6 +7,6 @@ An instance of The Cypress v3 application can be started using either an Amazon 
 
 You will need an NLM VSAC account to download value set definitions and finalize the installation.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page.
 
-Once you have installed the Cypress application, you will need to [install the bundle and setup your application](https://github.com/projectcypress/cypress/wiki/Cypress-3.0-Initial-Setup).
+Once you have installed the Cypress application, you will need to [install the bundle and setup your application](https://github.com/projectcypress/cypress/wiki/Cypress-3-Initial-Setup).
 
 Users who wish to upgrade an existing Cypress v3.0.x VM 3.1.0 should follow the [upgrade instructions](https://github.com/projectcypress/cypress/wiki/Cypress-3.x-Upgrade-Instructions)
