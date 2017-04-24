@@ -3,7 +3,7 @@
 1. Set up your email account.
     * Any email account with an SMTP server will work (Gmail, Outlook, etc.).
     * We'll use Gmail for this tutorial.
-    * If you're using a Gmail account, it works best with 2 Factor Authentication turned on; this helps the mailer work with some Gmail security settings.
+    * If you're using a Gmail account, it works best with [2 Factor Authentication turned on](https://myaccount.google.com/security/signinoptions/two-step-verification/enroll-welcome); this helps the mailer work with some Gmail security settings.
 
 2. Open `<app_directory>/config/cypress.yml` on the server in your favorite text editor.
     * This file will allow you to set the mailer settings; setting mailer settings through the web admin pane is currently not supported (settings changes will not be persisted to disk)
@@ -22,7 +22,7 @@
 
 7. In the `mailer_user_name` and `mailer_password` field,s replace `<%= ENV["MAILER_USER_NAME"] %>` with the username for the email account, and `<%= ENV["MAILER_PASSWORD"] %>` with the email account password.
     * For `foo@gmail.com`, the username would be `foo`
-    * If you're using Gmail with 2 Factor Authentication, the password should be an "App Password". If you're not using 2 Factor Authentication, be sure to [enable access by less secure apps](https://myaccount.google.com/lesssecureapps)
+    * If you're using Gmail with 2 Factor Authentication, the password should be an "[App Password](https://security.google.com/settings/security/apppasswords)". If you're not using 2 Factor Authentication, be sure to [enable access by less secure apps](https://myaccount.google.com/lesssecureapps)
 
 8. Save `cypress.yml`.
 
