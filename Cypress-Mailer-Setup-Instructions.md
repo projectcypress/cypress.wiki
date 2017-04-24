@@ -22,6 +22,7 @@
 
 7. In the `mailer_user_name` and `mailer_password` field,s replace `<%= ENV["MAILER_USER_NAME"] %>` with the username for the email account, and `<%= ENV["MAILER_PASSWORD"] %>` with the email account password.
     * For `foo@gmail.com`, the username would be `foo`
+    * If you're using Gmail with 2 Factor Authentication, the password should be an "App Password". If you're not using 2 Factor Authentication, be sure to [enable access by less secure apps](https://myaccount.google.com/lesssecureapps)
 
 8. Save `cypress.yml`.
 
