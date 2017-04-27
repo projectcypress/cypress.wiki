@@ -18,7 +18,7 @@ Bundles are now installed through the Cypress web interface:
 
 These steps can be repeated for multiple bundles.
 
-##Optional Steps
+## Optional Steps
 
 ### Don't see the admin button?
 
