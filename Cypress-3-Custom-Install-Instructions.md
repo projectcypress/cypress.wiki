@@ -88,6 +88,7 @@ MongoDB is the database used by Cypress.  To install MongoDB run the commands:
     sudo apt-get update
     sudo apt-get install -y mongodb-org
     sudo wget https://raw.githubusercontent.com/projectcypress/cypress-recipe/master/files/default/mongod.service -O /etc/systemd/system/mongod.service
+    sudo systemctl daemon-reload
     sudo systemctl start mongod
     sudo systemctl enable mongod
 
