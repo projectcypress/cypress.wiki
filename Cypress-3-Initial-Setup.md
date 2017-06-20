@@ -9,6 +9,10 @@ Bundles are now installed through the Cypress web interface:
   * 2015 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/bundle-2015.zip
   * 2016 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/bundle-2016.zip
 
+  * Beta Release Bundles:
+    * 2016 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/2016.0.1.2beta.zip
+    * 2017 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/2017.0.0.2beta.zip
+
 2. Navigate to the IP address/URL of your Cypress install. This will vary based on your installation method.
 3. Sign into the Cypress web application.
 4. In the navigation bar at the top of the page, click the "Admin" button. If you don't see this button, you do not have sufficient privileges to install bundles. Skip to the section below to upgrade your account privileges, then resume the bundle install process.
