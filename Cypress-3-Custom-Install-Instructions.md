@@ -83,12 +83,11 @@ Git is a source control system.  It will be used later to download the Cypress 
 
 MongoDB is the database used by Cypress.  To install MongoDB run the commands:
 
-    echo "deb http://repo.mongodb.org/apt/ubuntu trusty/mongodb-org/3.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.0.list
-    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
+    echo "deb [ arch=amd64,arm64 ] http://repo.mongodb.org/apt/ubuntu xenial/mongodb-org/3.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.4.list
+    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 0C49F3730359A14518585931BC711F9BA15703C6
     sudo apt-get update
-    sudo apt-get install -y mongodb-org
-    sudo wget https://raw.githubusercontent.com/projectcypress/cypress-recipe/master/files/default/mongod.service -O /etc/systemd/system/mongod.service
-    sudo systemctl daemon-reload
+    sudo apt-get install -y mongodb-org=3.4.5 mongodb-org-mongos=3.4.5 mongodb-org-server=3.4.5 mongodb-org-shell=3.4.5 mongodb-org-tools=3.4.5
+    sudo apt-mark hold mongodb-org mongodb-org-mongos mongodb-org-server mongodb-org-shell mongodb-org-tools
     sudo systemctl start mongod
     sudo systemctl enable mongod
 
@@ -97,9 +96,7 @@ To test connection (wait at least 15 seconds to let the db start up), run the co
     mongo
 
 This should output
-**_MongoDB shell version: 3.0.x_**
-
-Note that the version should read 3.0.9 or later.
+**_MongoDB shell version: 3.4.5**
 
 Type 'exit' to exit the mongo shell
 
@@ -144,7 +141,7 @@ Next we need to install rbenv and ruby-version
 
     git clone https://github.com/projectcypress/cypress.git
     cd cypress
-    git checkout v3.1.0 -b 3.1.0
+    git checkout v3.2.0 -b 3.2.0
 
 **Installing the version of ruby required for your cypress version**
 
@@ -152,7 +149,7 @@ Next we need to install rbenv and ruby-version
 
 **Installing the bundler gem in order to install the cypress dependencies**
 
-    gem install bundler -v '1.12.5'
+    gem install bundler
 
 **Installing the cypress dependencies**
 
@@ -170,19 +167,21 @@ This secret token is used by the cypress application throughout. This line sets 
 
 Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the cypress user.
 
-    cat << DELAYED_WORKER_END | sudo dd of=/etc/systemd/system/cypress_delayed_worker.service
+    cat << DELAYED_WORKER_END | sudo dd of=/etc/systemd/system/cypress_delayed_worker@.service
       [Unit]
-      Description=delayed_worker
+      Description=delayed_worker_%i
       After=mongod.service
       Requires=mongod.service
 
       [Service]
-      Type=forking
+      Type=simple
       User=cypress
       Environment="SECRET_KEY_BASE=${secret_key}" "RAILS_ENV=production"
       WorkingDirectory=/home/cypress/cypress
-      ExecStart=/home/cypress/.rbenv/shims/ruby /home/cypress/cypress/bin/delayed_job start -n 2 --pid-dir=./tmp/delayed_pids
-      ExecStop=/home/cypress/.rbenv/shims/ruby /home/cypress/cypress/bin/delayed_job stop -n 2 --pid-dir=./tmp/delayed_pids
+      ExecStart=/home/cypress/.rbenv/shims/bundle exec rake jobs:work
+      ExecStartPost=/bin/mkdir -p ./tmp/delayed_pids
+      ExecStartPost=-/usr/bin/touch ./tmp/delayed_pids/delayed_job.%i.running
+      ExecStopPost=/bin/rm ./tmp/delayed_pids/delayed_job.%i.running
       TimeoutSec=120
 
       [Install]
@@ -191,8 +190,14 @@ Configure delayed job to start up on server startup.  At this point, you should 
 
 You will then need to start and enable the service:
 
-    sudo systemctl enable cypress_delayed_worker
-    sudo systemctl start cypress_delayed_worker
+    sudo systemctl enable cypress_delayed_worker@0
+    sudo systemctl start cypress_delayed_worker@0
+    sudo systemctl enable cypress_delayed_worker@1
+    sudo systemctl start cypress_delayed_worker@1
+    sudo systemctl enable cypress_delayed_worker@2
+    sudo systemctl start cypress_delayed_worker@2
+    sudo systemctl enable cypress_delayed_worker@3
+    sudo systemctl start cypress_delayed_worker@3
 
 10. Configure Unicorn / Nginx
 -------------------------------------------
