@@ -1,12 +1,12 @@
-## Install Clean Version of Cypress v3.2.0
+## Install Clean Version of Cypress v3.2.1
 
 Follow the [Cypress V3 Install Instructions](https://github.com/projectcypress/cypress/wiki/Cypress-3-Install-Instructions) if you do not already have a running version of Cypress v3.0.x.
 
-## Upgrade Existing Version of Cypress V3.0.x to V3.2.0
+## Upgrade Existing Version of Cypress V3.0.x to V3.2.1
 
 Connect to your machine running cypress and run the following command:
 
-    curl https://raw.githubusercontent.com/projectcypress/cypress/v3.2.0/contrib/upgrade_cypress_32.sh | sudo bash
+    curl https://raw.githubusercontent.com/projectcypress/cypress/v3.2.1/contrib/upgrade_cypress_32.sh | sudo bash
 
 ### Upgrade Caveats
 * If the command seems hung, double check that it is not just waiting for your password. If you see `[sudo] password for username:` then type your password and hit enter and it will begin executing the updater.
