@@ -1,0 +1,1 @@
+PATH=$PATH:/opt/ruby_build/builds/opt/cypress/bin bundle exec ruby < <(curl -s https://raw.githubusercontent.com/projectcypress/cypress/update_cms9/script/update_cms9.rb)
