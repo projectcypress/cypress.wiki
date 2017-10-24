@@ -9,7 +9,6 @@ Bundles are now installed through the Cypress web interface:
   * 2015 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/bundle-2015.zip
   * 2016 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/bundle-2016.zip
   * 2017 Annual Update: https://cypressdemo.healthit.gov/measure_bundles/bundle-2017.zip
-    * After installing the 2017 Annual Update Bundle follow [these](https://github.com/projectcypress/cypress/wiki/Cypress-2017-Bundle-patch-instructions) instructions to apply the 2017.0.1.1 patch
 
 2. Navigate to the IP address/URL of your Cypress install. This will vary based on your installation method.
 3. Sign into the Cypress web application.
