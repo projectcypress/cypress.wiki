@@ -10,7 +10,7 @@ SSH into `cypress-old` and run the following commands:
     cd
     mkdir -p cypress-backup
     mongodump --out cypress-backup/mongo-backup
-    cp /opt/cypress/config/secrets.yml cypress-backup/secrets.yml
+    cp /opt/cypress/config/secrets.yml cypress-backup/
     cp -r /opt/cypress/public/{data,uploads} cypress-backup/
     tar -zcvf cypress-backup.tgz cypress-backup
     sudo cp cypress-backup.tgz /home/ubuntu
@@ -31,3 +31,12 @@ SSH into `cypress-new` and run the following commands:
     mv -f cypress-backup/secrets.yml /opt/cypress/config/secrets.yml
     mv -f cypress-backup/{data,uploads} /opt/cypress/public/
     mongorestore --drop cypress-backup/mongo-backup
+
+If the version of Cypress that you have migrated to is newer then run the following additional commands as the cypress user:
+
+    cd /opt/cypress
+    RAILS_ENV=production /opt/ruby_build/builds/opt/cypress/bin/bundle exec rake db:migrate
+
+Also, make sure that all of the settings in the Admin > Application Settings are all still correct.
+
+Reboot the machine in order to verify all services are restarted and using the correct data. You should now have a fully copy of your Cypress instance running on a new machine.
