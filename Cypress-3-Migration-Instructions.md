@@ -30,7 +30,7 @@ SSH into `cypress-new` and run the following commands:
     tar -zxvf cypress-backup.tgz
     mv -f cypress-backup/secrets.yml /opt/cypress/config/secrets.yml
     rm -rf /opt/cypress/public/{data,uploads}
-    mv -f cypress-backup/{data,uploads} /opt/cypress/public/
+    mv cypress-backup/{data,uploads} /opt/cypress/public/
     mongorestore --drop cypress-backup/mongo-backup
 
 If the version of Cypress that you have migrated to is newer then run the following additional commands as the cypress user:
