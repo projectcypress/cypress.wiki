@@ -1,0 +1,33 @@
+This guide will cover everything required to migrate your Cypress 3 machine to a new instance. This guide will cover the steps required assuming you have SSH access to the 2 machines. For the rest of this guide we will assume the name of the old host is `cypress-old` and the name of the new host is `cypress-new`.
+
+__As always, make sure to take a backup of your old Cypress instance in case something goes wrong during the transfer.__
+
+## Backing up important files
+
+SSH into `cypress-old` and run the following commands:
+
+    sudo su cypress
+    cd
+    mkdir -p cypress-backup
+    mongodump --out cypress-backup/mongo-backup
+    cp /opt/cypress/config/secrets.yml cypress-backup/secrets.yml
+    cp -r /opt/cypress/public/{data,uploads} cypress-backup/
+    tar -zcvf cypress-backup.tgz cypress-backup
+    sudo cp cypress-backup.tgz /home/ubuntu
+
+Copy this backup directory from your old host to your new host
+
+    scp ubuntu@cypress-old:cypress-backup.tgz cypress-backup.tgz
+    scp cypress-backup.tgz ubuntu@cypress-new:cypress-backup.tgz
+
+## Restoring to new host
+
+SSH into `cypress-new` and run the following commands:
+
+   sudo cp cypress-backup.tgz /home/cypress
+   sudo su cypress
+   cd
+   tar -zxvf cypress-backup.tgz
+   mv -f cypress-backup/secrets.yml /opt/cypress/config/secrets.yml
+   mv -f cypress-backup/{data,uploads} /opt/cypress/public/
+   mongorestore --drop cypress-backup/mongo-backup
