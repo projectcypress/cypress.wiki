@@ -24,10 +24,10 @@ Copy this backup directory from your old host to your new host
 
 SSH into `cypress-new` and run the following commands:
 
-   sudo cp cypress-backup.tgz /home/cypress
-   sudo su cypress
-   cd
-   tar -zxvf cypress-backup.tgz
-   mv -f cypress-backup/secrets.yml /opt/cypress/config/secrets.yml
-   mv -f cypress-backup/{data,uploads} /opt/cypress/public/
-   mongorestore --drop cypress-backup/mongo-backup
+    sudo cp cypress-backup.tgz /home/cypress
+    sudo su cypress
+    cd
+    tar -zxvf cypress-backup.tgz
+    mv -f cypress-backup/secrets.yml /opt/cypress/config/secrets.yml
+    mv -f cypress-backup/{data,uploads} /opt/cypress/public/
+    mongorestore --drop cypress-backup/mongo-backup
