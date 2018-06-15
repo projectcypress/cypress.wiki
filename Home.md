@@ -6,4 +6,4 @@ Please choose your install instructions based on the certification rule you will
 
 * If you wish to use the 2014 or 2015 ONC Edition and 2015 EH/EP, 2016 EH/EC, or 2017 EH/EC measure release, use version [Cypress 3.2.3](https://github.com/projectcypress/cypress/wiki/Cypress-3-Install-Instructions)
 
-* Try out [Cypress v4.0.0 Alpha 1](https://github.com/projectcypress/cypress/wiki/Cypress-4-Alpha-1-VM-Install-Instructions) with the EH/EC eCQMs for 2019 reporting 
+* Try out [Cypress v4.0.0 Beta 1](https://github.com/projectcypress/cypress/wiki/Cypress-4-Alpha-1-VM-Install-Instructions) with the EH/EC eCQMs for 2019 reporting 
