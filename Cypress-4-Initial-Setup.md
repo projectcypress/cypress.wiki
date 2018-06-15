@@ -6,7 +6,7 @@ Bundles are now installed through the Cypress web interface:
 
 1. Download your bundle of choice. You will be prompted for your NLM VSAC credentials before the download begins:
 
-  * Cypress v4 Alpha 1 Test Bundle (2018.0.0.4): https://cypressdemo.healthit.gov/measure_bundles/cypress-v4-bundle-alpha1.zip
+  * Cypress v4 Alpha 1 Test Bundle (2018.0.0.4): https://cypressdemo.healthit.gov/measure_bundles/cypress-v4-bundle-beta1.zip
 
 2. Navigate to the IP address/URL of your Cypress install. This will vary based on your installation method.
 3. Sign into the Cypress web application.
