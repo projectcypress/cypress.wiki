@@ -5,3 +5,5 @@ https://s3.amazonaws.com/cypress_public/Cypress_v4.0.0rc1_Public_VM.ova
 Note that the VM is 64-bit and will need to be run on a 64-bit infrastructure and is compatible with VMWare Workstation 11 and 12, VMWare Player 7, VMWare Workstation Player 12, VMWare Fusion 6 - 8, and VirtualBox 5.1.x or higher.
 
 Once you have completed the install, proceed to [initial setup](https://github.com/projectcypress/cypress/wiki/Cypress-4-Initial-Setup).
+
+Note: While `Dockerfile` and `docker-compose.yml` files are included in the Cypress `v4.0.0RC1` codebase, they are not currently (2017-07-10) functional, and Docker is not yet supported as an installation method for Cypress v4.
