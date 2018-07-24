@@ -13,3 +13,19 @@ Bundles are now installed through the Cypress web interface:
 4. Select the "Bundles" tab and then the "Import Bundle" button.
 5. In the file selector, select the bundle downloaded in Step 1, then click the "Import Bundle" button.
 6. Cypress will download the bundle in the background. When it is done will be able to begin testing in Cypress.
+
+### Don't see the admin button?
+
+In order to grant a user account admin access, you will need access to the underlying server.
+
+1. Once you have installed the Cypress application, you will need to SSH into the server. You can connect to the server using the following username and password:
+
+     Username: ubuntu
+     Password: CypressPwd
+
+2. Navigate to the cypress application directory and grant the permissions using the follow command. Replace EMAIL with the email address of the Cypress user account.
+  ```
+  sudo su - cypress
+  cd /opt/cypress
+  cypress run rake cypress:add_admin[EMAIL] RAILS_ENV=production
+  ```
