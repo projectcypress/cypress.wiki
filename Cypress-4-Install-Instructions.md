@@ -3,7 +3,6 @@ An instance of The Cypress v4 application can be started using either an Amazon 
 * [VM](https://github.com/projectcypress/cypress/wiki/Cypress-4-VM-Install-Instructions)
 * [AMI](https://github.com/projectcypress/cypress/wiki/Cypress-4-AMI-Install-Instructions)
 * [Chef](https://github.com/projectcypress/cypress-recipe#installation-options)
-* [Custom](https://github.com/projectcypress/cypress/wiki/Cypress-4-Custom-Install-Instructions)
 
 You will need an NLM VSAC account to download value set definitions and finalize the installation.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page.
 
