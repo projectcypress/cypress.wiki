@@ -1,4 +1,4 @@
-An instance of The Cypress v4 application can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or Chef.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application, and are recommended for most users. Detailed instructions for all four methods are listed below:
+An instance of The Cypress v4 application can be started using either an Amazon Machine Image (AMI), a virtual machine (VM), or Chef.  The AMI and VM methods will allow you to easily start up an instance of the Cypress application, and are recommended for most users. Detailed instructions for all three methods are listed below:
 
 * [VM](https://github.com/projectcypress/cypress/wiki/Cypress-4-VM-Install-Instructions)
 * [AMI](https://github.com/projectcypress/cypress/wiki/Cypress-4-AMI-Install-Instructions)
