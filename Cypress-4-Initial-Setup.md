@@ -28,6 +28,7 @@ In order to grant a user account admin access, you will need access to the under
   sudo cypress run rake cypress:add_admin[EMAIL]
   ```
 
+### Need TLS/SSL?
 
 protect user data. The Cypress VMs and AMIs use NGINx to proxy requests to the Cypress tool and CVU (if installed). The following instructions will walk you through setting up SSL on your server.
 
