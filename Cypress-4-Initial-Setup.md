@@ -71,3 +71,6 @@ If you are deploying Cypress to a publicly available server, it is recommended y
         client_max_body_size 4G;
         keepalive_timeout 10;
       }
+
+
+4. Once you have updated your configuration, run `sudo systemctl restart nginx` in order to reload the NGINX server.
