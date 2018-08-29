@@ -30,7 +30,7 @@ In order to grant a user account admin access, you will need access to the under
 
 ### Need TLS/SSL?
 
-protect user data. The Cypress VMs and AMIs use NGINx to proxy requests to the Cypress tool and CVU (if installed). The following instructions will walk you through setting up SSL on your server.
+If you are deploying Cypress to a publicly available server, it is recommended you use TLS/SSL encryption to protect user data. The Cypress VMs and AMIs use NGINx to proxy requests to the Cypress tool and CVU (if installed). The following instructions will walk you through setting up SSL on your server.
 
 1. Get a SSL Certificate from the provider of your choice. For any instructions that ask for information about your web server, choose NGINX.
 2. Follow the instructions from your provider to build the certificate bundle.
