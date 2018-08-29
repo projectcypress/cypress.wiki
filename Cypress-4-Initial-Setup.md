@@ -27,3 +27,46 @@ In order to grant a user account admin access, you will need access to the under
   ```
   sudo cypress run rake cypress:add_admin[EMAIL]
   ```
+
+
+protect user data. The Cypress VMs and AMIs use NGINx to proxy requests to the Cypress tool and CVU (if installed). The following instructions will walk you through setting up SSL on your server.
+
+1. Get a SSL Certificate from the provider of your choice. For any instructions that ask for information about your web server, choose NGINX.
+2. Follow the instructions from your provider to build the certificate bundle.
+3. Update your config file located at `/etc/nginx/sites-enabled/default` as follows, replacing `yourdomain.com` with your the domain you have purchased the SSL certificates for.
+
+  ### For Cypress Standalone
+
+      upstream primary {
+        server localhost:8000;
+      }
+      server {
+        listen         80;
+        server_name    yourdomain.com;
+        return         301 https://$server_name$request_uri;
+      }
+
+      server {
+        listen 443;
+
+        ssl on;
+        ssl_certificate    /etc/ssl/yourdomain.pem; # (or yourdomain.crt)
+        ssl_certificate_key    /etc/ssl/yourdomain.key;
+
+        server_name yourdomain.com;
+
+        root /opt/cypress/public; # This should be /home/cypress/cypress/public if you installed via the custom install instructions.
+
+        try_files $uri/index.html $uri @app;
+
+        location @app {
+          proxy_pass http://primary;
+          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+          proxy_set_header Host $http_host;
+          proxy_redirect off;
+        }
+
+        error_page 500 502 503 504 /500.html;
+        client_max_body_size 4G;
+        keepalive_timeout 10;
+      }
