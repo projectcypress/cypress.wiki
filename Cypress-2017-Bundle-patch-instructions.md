@@ -1,3 +1,5 @@
+### _These instructions are for Cypress v3 and are not applicable to Cypress v4._
+
 The Cypress 2017 bundle version 2017.0.1 requires a patch to properly validate the measure Ids for CMS9v6. 
 
 **NOTE:** An updated 2017 bundle (2017.0.2) is now available.  This updated bundle does not require this patch.
