@@ -1,3 +1,5 @@
+### _These instructions are for Cypress v3 which is not the latest version of Cypress. For Cypress v4, please see our [updated instructions](https://github.com/projectcypress/cypress/wiki/Cypress-4-Install-Instructions)._
+
 **_The Cypress team recommends using the VM, AMI or Chef script unless you have a specific need or reason for a custom install._**
 
 The installation will require the installation of the following components
