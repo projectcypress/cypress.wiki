@@ -1,3 +1,5 @@
+### _These instructions are for Cypress v3 which is not the latest version of Cypress. In Cypress v4, you can configure email settings by navigating to  Admin > Application Settings > Edit Application Settings ._
+
 # Mailer setup instructions:
 
 1. Set up your email account.

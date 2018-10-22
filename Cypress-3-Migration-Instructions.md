@@ -1,4 +1,6 @@
-This guide will cover everything required to migrate your Cypress 3 machine to a new instance. This guide will cover the steps required assuming you have SSH access to the 2 machines. For the rest of this guide we will assume the name of the old host is `cypress-old` and the name of the new host is `cypress-new`.
+### _These instructions are for Cypress v3 which is not the latest version of Cypress, and will not work correctly with Cypress v4._
+
+This guide will cover everything required to migrate your Cypress v3 install to a new Cypress v3 instance. This guide will cover the steps required assuming you have SSH access to the 2 machines. For the rest of this guide we will assume the name of the old host is `cypress-old` and the name of the new host is `cypress-new`.
 
 __As always, make sure to take a backup of your old Cypress instance in case something goes wrong during the transfer.__
 

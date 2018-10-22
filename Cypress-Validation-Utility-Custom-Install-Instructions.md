@@ -1,3 +1,5 @@
+### _These instructions are for the Cypress Validation Utility (CVU) v3, which is not the latest version of the CVU. CVU v4 is not yet available in downloadable form, but can be accessed for non-PHI testing at https://cypressvalidator.healthit.gov._
+
 **_The Cypress team recommends using the VM or Chef script unless you have a specific need or reason for a custom install._**
 
 The installation will require the installation of the following components

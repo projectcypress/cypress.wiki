@@ -1,3 +1,5 @@
+### _These instructions are for the Cypress Validation Utility (CVU) v3, which is not the latest version of the CVU. CVU v4 is not yet available in downloadable form, but can be accessed for non-PHI testing at https://cypressvalidator.healthit.gov._
+
 An instance of The Cypress Validation Utility application can be started using either a Amazon Machine Image (AMI), a virtual machine (VM), or a custom install from source code.  The VM method will allow you to easily start up an instance of the Cypress Validation Utility application, and is recommended for most users. Detailed instructions for all four methods are listed below:
 
 * [VM](https://github.com/projectcypress/cypress/wiki/Cypress-Validation-Utility-VM-Install-Instructions)
