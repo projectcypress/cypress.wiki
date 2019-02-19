@@ -13,4 +13,4 @@ An instance of The Cypress Validation Utility application can be started using e
 
 You will need an NLM VSAC account to download value set definitions and finalize the installation. You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page.
 
-Once you have installed the Cypress Validation Utility, you will need to [proceed to initial setup](https://github.com/projectcypress/cypress/wiki/Cypress-Validation-Utility-Initial-Setup).
+Once you have installed the Cypress Validation Utility, you will need to [proceed to initial setup](https://github.com/projectcypress/cypress/wiki/Cypress-Validation-Utility-v3-Initial-Setup).
