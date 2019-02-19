@@ -6,4 +6,4 @@ https://s3.amazonaws.com/cypress_public/CVU.v3.2.3_Public_VM.ova
 
 Note that the VM is 64-bit and will need to be run on a 64-bit infrastructure and is compatible with VMWare Workstation 11 and 12, VMWare Player 7, VMWare Workstation Player 12, VMWare Fusion 6 - 8, and VirtualBox 5.1.x or higher.
 
-Once you have installed the Cypress Validation Utility, you will need to [proceed to initial setup](https://github.com/projectcypress/cypress/wiki/Cypress-Validation-Utility-Initial-Setup).
+Once you have installed the Cypress Validation Utility, you will need to [proceed to initial setup](https://github.com/projectcypress/cypress/wiki/Cypress-Validation-Utility-v3-Initial-Setup).
