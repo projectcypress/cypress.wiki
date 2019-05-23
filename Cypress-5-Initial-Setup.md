@@ -23,7 +23,7 @@ In order to grant a user account admin access, you will need access to the under
      Username: ubuntu
      Password: CypressPwd
 
-2. Navigate to the cypress application directory and grant the permissions using the follow command. Replace EMAIL with the email address of the Cypress user account.
+2. Navigate to /opt/cypress and grant the permissions using the follow command. Replace EMAIL with the email address of the Cypress user account.
   ```
   sudo cypress run rake cypress:add_admin[EMAIL]
   ```
