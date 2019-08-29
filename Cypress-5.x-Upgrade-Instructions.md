@@ -6,7 +6,6 @@ Follow the [Cypress V5 Install Instructions](https://github.com/projectcypress/c
 
 Connect to your machine running cypress and run the following command:
 
-    curl https://raw.githubusercontent.com/projectcypress/cypress/v4.0.3/contrib/upgrade_cypress_40.sh | sudo bash
     sudo apt-get update
     sudo apt-get install cypress
     sudo systemctl restart nginx
