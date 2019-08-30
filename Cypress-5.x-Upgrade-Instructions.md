@@ -8,4 +8,4 @@ Connect to your machine running cypress and run the following command:
 
     sudo apt-get update
     sudo apt-get install cypress
-    sudo systemctl restart nginx
+    sudo systemctl restart cypress
