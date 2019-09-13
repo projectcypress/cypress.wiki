@@ -64,6 +64,7 @@ If you are deploying Cypress to a publicly available server, it is recommended y
           proxy_pass http://primary;
           proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
           proxy_set_header Host $http_host;
+          proxy_set_header X-Forwarded-Ssl on;
           proxy_redirect off;
         }
 
