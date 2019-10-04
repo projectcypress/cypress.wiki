@@ -1,8 +1,8 @@
-## Install Clean Version of Cypress v4.0.3
+## Install Clean Version of Cypress v4.0.4
 
 Follow the [Cypress V4 Install Instructions](https://github.com/projectcypress/cypress/wiki/Cypress-4-Install-Instructions) if you do not already have a running version of Cypress v4.0.x.
 
-## Upgrade Existing Version of Cypress V4.x.x to V4.0.3
+## Upgrade Existing Version of Cypress V4.x.x to V4.0.4
 
 Connect to your machine running cypress and run the following command:
 
