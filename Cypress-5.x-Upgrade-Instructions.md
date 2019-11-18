@@ -8,4 +8,5 @@ Connect to your machine running cypress and run the following command:
 
     sudo apt-get update
     sudo apt-get install cypress
+    sudo apt-get install cqm-execution-service
     sudo systemctl restart cypress
