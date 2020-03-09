@@ -4,7 +4,7 @@ Follow the [Cypress V5 Install Instructions](https://github.com/projectcypress/c
 
 ## Upgrade Existing Version of Cypress V5.x.x to V5.2.0
 
-Connect to your machine running cypress and run the following command:
+Connect to your machine running cypress and run the following commands:
 
     sudo apt-get update
     sudo apt-get install cypress
