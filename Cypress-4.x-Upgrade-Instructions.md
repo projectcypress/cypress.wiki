@@ -6,7 +6,7 @@ Follow the [Cypress V4 Install Instructions](https://github.com/projectcypress/c
 
 Connect to your machine running cypress and run the following command:
 
-    curl https://raw.githubusercontent.com/projectcypress/cypress/v4.0.4/contrib/upgrade_cypress_40.sh | sudo bash
+    curl https://raw.githubusercontent.com/projectcypress/cypress/master/contrib/upgrade_cypress_40.sh | sudo bash
 
 ### Upgrade Caveats
 * If the command seems hung, double check that it is not just waiting for your password. If you see `[sudo] password for username:` then type your password and hit enter and it will begin executing the updater.
