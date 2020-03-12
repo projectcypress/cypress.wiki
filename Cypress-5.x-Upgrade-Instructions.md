@@ -4,10 +4,6 @@ Follow the [Cypress V5 Install Instructions](https://github.com/projectcypress/c
 
 ## Upgrade Existing Version of Cypress V5.x.x to V5.2.0
 
-Connect to your machine running cypress and run the following commands:
+Connect to your machine running cypress and run the following command:
 
-    sudo apt-get update
-    sudo apt-get install cypress
-    sudo apt-get install cqm-execution-service
-    sudo systemctl restart cypress
-    sudo systemctl restart cqm-execution-service
+    curl https://raw.githubusercontent.com/projectcypress/cypress/master/contrib/upgrade_cypress_50.sh | sudo bash
