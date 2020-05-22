@@ -12,7 +12,7 @@ Bundles are now installed through the Cypress web interface:
 3. Sign into the Cypress web application.
 4. Select the "Bundles" tab and then the "Import Bundle" button.
 5. In the file selector, select the bundle downloaded in Step 1, then click the "Import Bundle" button.
-6. Cypress will download the bundle in the background. In Cypress 5 the bundle import process performs eCQM calculation for all patients in the bundle, this can require a significant amount of time (depending on system performance). When it is done will be able to begin testing in Cypress.
+6. Cypress will download the bundle in the background. In Cypress 6 the bundle import process performs eCQM calculation for all patients in the bundle, this can require a significant amount of time (depending on system performance). When it is done will be able to begin testing in Cypress.
 
 ### Don't see the admin button?
 
