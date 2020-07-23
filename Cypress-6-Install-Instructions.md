@@ -1,4 +1,4 @@
-An instance of The Cypress v6 Alpha can be started using a virtual machine.  The VM methods will allow you to easily start up an instance of the Cypress application, and are recommended for most users. Detailed instructions for this method is listed below:
+An instance of The Cypress v6 can be started using a virtual machine (VM), or Chef.  The VM methods will allow you to easily start up an instance of the Cypress application, and are recommended for most users. Detailed instructions for all three methods are listed below:
 
 * [VM](https://github.com/projectcypress/cypress/wiki/Cypress-6-VM-Install-Instructions)
 * [AMI](https://github.com/projectcypress/cypress/wiki/Cypress-6-AMI-Install-Instructions)
