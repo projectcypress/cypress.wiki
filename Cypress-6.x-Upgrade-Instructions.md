@@ -1,8 +1,8 @@
-## Install Clean Version of Cypress v6.0.1
+## Install Clean Version of Cypress v6.1.0
 
-Follow the [Cypress V6 Install Instructions](https://github.com/projectcypress/cypress/wiki/Cypress-6-Install-Instructions) if you do not already have a running version of Cypress v6.0.x.
+Follow the [Cypress V6 Install Instructions](https://github.com/projectcypress/cypress/wiki/Cypress-6-Install-Instructions) if you do not already have a running version of Cypress v6.x.x.
 
-## Upgrade Existing Version of Cypress V6.x.x to V6.0.1
+## Upgrade Existing Version of Cypress V6.x.x to V6.1.0
 
 Connect to your machine running cypress and run the following command:
 
