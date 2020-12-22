@@ -4,7 +4,7 @@ You will need an NLM VSAC account to download value set definitions and finalize
 
 Bundles are now installed through the Cypress web interface:
 
-1. Download your bundle of choice. You will be prompted for your UMLS credentials before the download begins. These credentials are your UMLS username and UMLS API KEY.  Note: previously, these credentials were your UMLS username/password.
+1. Download your bundle of choice. You will be prompted for your UMLS credentials before the download begins. These credentials are your UMLS username and **UMLS API KEY**.  **Note: previously, these credentials were your UMLS username/password.**
 
   * Cypress bundle for the 2021 Reporting/Performance period (eCQM value sets as of May 7, 2020) (2020.0.4): https://cypressdemo.healthit.gov/measure_bundles/bundle-2020.zip
 
