@@ -7,3 +7,5 @@ Follow the [Cypress V6 Install Instructions](https://github.com/projectcypress/c
 Connect to your machine running cypress and run the following command:
 
     curl https://raw.githubusercontent.com/projectcypress/cypress/master/contrib/upgrade_cypress_60.sh | sudo bash -s -- -m
+
+Note: If the upgrade appears to stall, try re-running running the upgrade script after running a command that requires you to enter your sudo credentials.
