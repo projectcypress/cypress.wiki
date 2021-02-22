@@ -8,4 +8,4 @@ Connect to your machine running cypress and run the following command:
 
     curl https://raw.githubusercontent.com/projectcypress/cypress/master/contrib/upgrade_cypress_60.sh | sudo bash -s -- -m
 
-Note: If the upgrade stalls, try re-running the upgrade script after running a command that requires you to enter your sudo credentials.
+Note: If the upgrade appears to stall, the script may be issuing a prompt to enter your password.
