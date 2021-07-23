@@ -1,4 +1,4 @@
-## Install Clean Version of Cypress v6.2.0
+## Install Clean Version of Cypress v6.2.1
 
 Follow the [Cypress V6 Install Instructions](https://github.com/projectcypress/cypress/wiki/Cypress-6-Install-Instructions) if you do not already have a running version of Cypress v6.x.x.
 
