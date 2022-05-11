@@ -2,7 +2,7 @@
 
 Follow the [Cypress V6 Install Instructions](https://github.com/projectcypress/cypress/wiki/Cypress-6-Install-Instructions) if you do not already have a running version of Cypress v6.x.x.
 
-## Upgrade Existing Version of Cypress V6.x.x to V6.2.2.1
+## Upgrade Existing Version of Cypress V6.x.x to V6.3.0
 
 Connect to your machine running cypress and run the following command:
 
