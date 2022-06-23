@@ -2,6 +2,7 @@ An instance of The Cypress v7 Release Candidate can be started using a virtual m
 
 * [VM](https://github.com/projectcypress/cypress/wiki/Cypress-7-VM-Install-Instructions)
 * [AMI](https://github.com/projectcypress/cypress/wiki/Cypress-AMI-Install-Instructions)
+* [Chef](https://github.com/projectcypress/cypress-recipe/blob/cypress_v7/README.md)
 
 You will need an NLM VSAC account to download value set definitions and finalize the installation.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page.
 
