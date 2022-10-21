@@ -2,7 +2,7 @@
 
 Follow the [Cypress V7 Install Instructions](https://github.com/projectcypress/cypress/wiki/Cypress-7-Install-Instructions) if you do not already have a running version of Cypress v7.x.x.
 
-## Upgrade Existing Version of Cypress V7.x.x to V7.0.2
+## Upgrade Existing Version of Cypress V7.x.x to V7.0.3
 
 Connect to your machine running cypress and run the following command:
 
