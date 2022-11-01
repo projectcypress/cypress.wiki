@@ -8,7 +8,7 @@ Bundles are now installed through the Cypress web interface:
 
   * Cypress bundle for the 2021 Reporting/Performance period (eCQM value sets as of May 7, 2020) (2020.0.5): https://cypressdemo.healthit.gov/measure_bundles/bundle-2020.zip
   * Cypress bundle for the 2022 Reporting/Performance period (eCQM value sets as of May 6, 2021) (2021.0.2): https://cypressdemo.healthit.gov/measure_bundles/bundle-2021.zip
-  * Cypress bundle for the 2023 Reporting/Performance period (eCQM value sets as of May 5, 2022) (2022.0.1): https://cypressdemo.healthit.gov/measure_bundles/bundle-2022.zip
+  * Cypress bundle for the 2023 Reporting/Performance period (eCQM value sets as of May 5, 2022) (2022.1.1): https://cypressdemo.healthit.gov/measure_bundles/bundle-2022.zip
 
 2. Navigate to the IP address/URL of your Cypress install. This will vary based on your installation method.
 3. Sign into the Cypress web application.
