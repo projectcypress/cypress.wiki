@@ -1,4 +1,4 @@
-## Install Clean Version of Cypress v7.2.1
+## Install Clean Version of Cypress v7.2.2
 
 Follow the [Cypress V7 Install Instructions](https://github.com/projectcypress/cypress/wiki/Cypress-7-Install-Instructions) if you do not already have a running version of Cypress v7.x.x.
 
