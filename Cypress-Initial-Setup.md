@@ -1,6 +1,6 @@
 ## Cypress Bundle Install
 
-You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the 'Sign Up' link in the upper right of the page.
+You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/uts/. Click the 'Sign Up' link in the upper right of the page.
 
 Bundles are now installed through the Cypress web interface:
 
