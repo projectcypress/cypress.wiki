@@ -6,7 +6,7 @@ Bundles are now installed through the Cypress web interface:
 
 1. Download your bundle of choice. You will be prompted for your UMLS credentials before the download begins. These credentials are your UMLS username and **UMLS API KEY**.  **Note: previously, these credentials were your UMLS username/password.**
 
-    *Some browsers, like Edge, may not prompt you to enter your username and api key when trying to access the links below, instead showing an authorization error. If that happens, try another browser, like Chrome or Safari. You can also view and download the bundles from your Cypress deployment, for example, https://localhost/measure_bundles, if deployed locally.*
+    *Some browsers, like Edge, may not prompt you to enter your username and api key when trying to access the links below, instead showing an authorization error. If that happens, try another browser, like Chrome or Safari. You can also view and download the bundles from your Cypress deployment, for example, http://localhost/measure_bundles, if deployed locally.*
 
   * Cypress bundle for the 2023 Reporting/Performance period (eCQM value sets as of May 5, 2022) (2022.1.1): https://cypressdemo.healthit.gov/measure_bundles/bundle-2022.zip
   * Cypress bundle for the 2024 Reporting/Performance period (eCQM value sets as of May 4, 2023) (2023.0.0): https://cypressdemo.healthit.gov/measure_bundles/bundle-2023.zip
