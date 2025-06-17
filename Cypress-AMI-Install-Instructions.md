@@ -1,6 +1,6 @@
 An AMI is a virtual machine template that can be used to clone an instance of an Amazon Elastic Compute Cloud virtual machine.  Amazon Virtual machines can be run for a low cost hourly fee (see: http://aws.amazon.com/ec2/pricing/).
 
-You will need an NLM VSAC account to download value set definitions and finalize the installation of the AMI.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page.
+You will need an NLM VSAC account to download value set definitions and finalize the installation of the AMI.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/uts/. Click the Sign Up link in the upper right of the page.
 
 1. Go to the [Amazon Web Services (AWS) Console](https://console.aws.amazon.com/console/home). Log into the EC2 console using an Amazon account, or create a new account. On the Main screen select the EC2 link under Amazon Web Services.
 2. The EC2 Dashboard screen should then appear. It provides the necessary functions for creating and managing your instance. If you do not already have a Key Pair, it will be necessary for you to create one. If you do have a Key Pair, skip ahead to the section “Create and Launch Instance”.
