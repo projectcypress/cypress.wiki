@@ -11,6 +11,7 @@ Bundles are now installed through the Cypress web interface:
   * Cypress bundle for the 2023 Reporting/Performance period (eCQM value sets as of May 5, 2022) (2022.1.1): https://cypressdemo.healthit.gov/measure_bundles/bundle-2022.zip
   * Cypress bundle for the 2024 Reporting/Performance period (eCQM value sets as of May 4, 2023) (2023.0.0): https://cypressdemo.healthit.gov/measure_bundles/bundle-2023.zip
   * Cypress bundle for the 2025 Reporting/Performance period (eCQM value sets as of May 2, 2024) (2024.0.0): https://cypressdemo.healthit.gov/measure_bundles/bundle-2024.zip
+  * Cypress bundle for the 2025 Reporting/Performance period (eCQM value sets as of May 8, 2025) (2025.0.0): https://cypressdemo.healthit.gov/measure_bundles/bundle-2025.zip
 
  * **Looking for a specific bundle?** See the full listing here https://cypressdemo.healthit.gov/measure_bundles/
 
