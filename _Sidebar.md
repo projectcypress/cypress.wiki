@@ -6,7 +6,7 @@
 
 ### Install Instructions
 * [Cypress 7](https://github.com/projectcypress/cypress/wiki/Cypress-7-Install-Instructions)
-* [Cypress 7.3.2 Upgrade](https://github.com/projectcypress/cypress/wiki/Cypress-7.x-Upgrade-Instructions)
+* [Cypress 7.4.0 Upgrade](https://github.com/projectcypress/cypress/wiki/Cypress-7.x-Upgrade-Instructions)
 
 ### Build Instructions
 * [Cypress Recipe Build Instructions](https://github.com/projectcypress/cypress-recipe/wiki)
