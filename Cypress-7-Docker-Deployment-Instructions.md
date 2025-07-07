@@ -2,7 +2,7 @@ Using docker is the fastest way to deploy Cypress.
 
 1. Ensure the deployment environment, either a Linux VM or your local machine, has docker installed.
 
-2. Copy the cypress repo to a VM or your local machine and ensure you're on branch `cypress_v7`
+2. Copy the [cypress repo](https://github.com/projectcypress/cypress) to a VM or your local machine and ensure you're on branch `cypress_v7`
 
 3. Configure environment variables by updating docker-compose.yml. Update the following variables for your deployment:
 
