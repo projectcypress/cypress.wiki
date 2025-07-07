@@ -18,7 +18,7 @@
    - Open the `docker-compose.yml` file and update the following environment variables:
 
      - **USE_SSL**:
-       - Set `USE_SSL` to `true` if you want to serve the app over HTTPS. For reference and local deployment, self-signed certs are present in the `./docker/nginx/ssl-certs` directory. For production deployment, ensure that valid SSL certificates (`cert.txt` and `key.txt`) are placed in `./docker/nginx/ssl-certs`, replacing the existing reference certs. **Note: file names must be the same.**
+       - Set `USE_SSL` to `true` if you want to serve the app over HTTPS. For reference and local deployment, self-signed certs are present in the `./docker/nginx/ssl-certs` directory. For production deployment, ensure that valid SSL certificates (`cert.txt` and `key.txt`) are placed in `./docker/nginx/ssl-certs`, replacing the existing reference certs. **NOTE: file names must be the same.**
        - If you want to serve the app over HTTP, set `USE_SSL` to `false`.
 
      - **SECRET_KEY_BASE**:
