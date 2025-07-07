@@ -43,3 +43,5 @@
    - Access the application via the appropriate URL:
      - If `USE_SSL=true`, access it via `https://<your-domain>`.
      - If `USE_SSL=false`, access it via `http://<your-domain>`.
+
+6. Once you have completed the install, proceed to [initial setup](https://github.com/projectcypress/cypress/wiki/Cypress-Initial-Setup).
