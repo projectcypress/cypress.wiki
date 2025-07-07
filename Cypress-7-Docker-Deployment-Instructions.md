@@ -41,5 +41,5 @@
      docker ps
      ```
    - Access the application via the appropriate URL:
-     - If `USE_SSL=true`, access it via `https://<your-domain>` (ensure DNS is configured correctly).
+     - If `USE_SSL=true`, access it via `https://<your-domain>`.
      - If `USE_SSL=false`, access it via `http://<your-domain>`.
