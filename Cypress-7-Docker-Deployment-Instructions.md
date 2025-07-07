@@ -1,13 +1,45 @@
-Using docker is the fastest way to deploy Cypress.
+### Steps to Deploy Cypress Using Docker:
 
-1. Ensure the deployment environment, either a Linux VM or your local machine, has docker installed.
+1. **Ensure Docker is Installed**:
+   - Verify that Docker is installed on your deployment environment (Linux VM or local machine). You can check by running:
+     ```bash
+     docker --version
+     ```
 
-2. Copy the [cypress repo](https://github.com/projectcypress/cypress) to a VM or your local machine and ensure you're on branch `cypress_v7`
+2. **Clone the Cypress Repository**:
+   - Clone the [Cypress repository](https://github.com/projectcypress/cypress) to your deployment environment and switch to the `cypress_v7` branch:
+     ```bash
+     git clone <repository-url>
+     cd <repository-directory>
+     git checkout cypress_v7
+     ```
 
-3. Configure environment variables by updating docker-compose.yml. Update the following variables for your deployment:
+3. **Configure Environment Variables**:
+   - Open the `docker-compose.yml` file and update the following environment variables:
 
-- USE_SSL: When set to `true`, this enables the nginx reverse proxy to serve the app behind https. By default, self-signed certs are in the `./docker/nginx/ssl-certs` directory. Replace `cert.txt` and `key.txt` with the appropriate certs for your domain. Set USE_SSL to false to serve the app over http.
+     - **USE_SSL**:
+       - Set `USE_SSL` to `true` if you want to serve the app over HTTPS. Ensure that valid SSL certificates (`cert.txt` and `key.txt`) are placed in the `./docker/nginx/ssl-certs` directory.
+       - If you want to serve the app over HTTP, set `USE_SSL` to `false`.
 
-- SECRET_KEY_BASE: a SECRET_KEY_BASE is provided as an example. For production deployment, generate new secret key with `openssl rand -hex 64`
+     - **SECRET_KEY_BASE**:
+       - Replace the example `SECRET_KEY_BASE` with a securely generated key. You can generate a new key using:
+         ```bash
+         openssl rand -hex 64
+         ```
+       - Copy the generated key and paste it into the `SECRET_KEY_BASE` field in `docker-compose.yml`.
 
-4. Spin up app with `docker compose up -d`
+4. **Spin Up the Application**:
+   - Start the application using Docker Compose:
+     ```bash
+     docker-compose up -d
+     ```
+   - The `-d` flag runs the containers in detached mode, meaning they will run in the background.
+
+5. **Verify Deployment**:
+   - Check that the containers are running:
+     ```bash
+     docker ps
+     ```
+   - Access the application via the appropriate URL:
+     - If `USE_SSL=true`, access it via `https://<your-domain>` (ensure DNS is configured correctly).
+     - If `USE_SSL=false`, access it via `http://<your-domain>`.
