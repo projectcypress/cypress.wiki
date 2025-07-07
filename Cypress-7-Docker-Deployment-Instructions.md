@@ -9,8 +9,8 @@
 2. **Clone the Cypress Repository**:
    - Clone the [Cypress repository](https://github.com/projectcypress/cypress) to your deployment environment and switch to the `cypress_v7` branch:
      ```bash
-     git clone <repository-url>
-     cd <repository-directory>
+     git clone https://github.com/projectcypress/cypress.git
+     cd cypress
      git checkout cypress_v7
      ```
 
