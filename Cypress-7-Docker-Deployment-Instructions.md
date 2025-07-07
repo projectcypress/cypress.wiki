@@ -44,4 +44,4 @@
      - If `USE_SSL=true`, access it via `https://<your-domain>`.
      - If `USE_SSL=false`, access it via `http://<your-domain>`.
 
-6. Once you have completed the Cypress deployment, proceed to [initial setup](https://github.com/projectcypress/cypress/wiki/Cypress-Initial-Setup).
+6. Once you have completed the Cypress deployment, proceed to [Initial Setup](https://github.com/projectcypress/cypress/wiki/Cypress-Initial-Setup). You can disregard the *TLS/SSL* section of the Initial Setup instructions since we've already configured that in our Docker deployment.
