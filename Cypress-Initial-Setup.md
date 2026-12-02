@@ -88,6 +88,6 @@ If you are deploying Cypress to a publicly available server, it is recommended y
 
 Additional resources on using Cypress can be found here:
 
-- https://cypress.healthit.gov/cypress/documents/Cypress-User-Guide-v7-0-06232022.pdf
+- https://cypress.healthit.gov/cypress/documents/Cypress_User_Guide_V7.2.pdf
 
 - https://cypress.healthit.gov/cypress/documents/Cypress-ATL-Training-20180515-PR.pdf
